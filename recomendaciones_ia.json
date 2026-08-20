@@ -1,0 +1,89 @@
+{
+  "titulo": "Plan de Acción Estratégico impulsado por IA",
+  "producto_prioridad_maxima": "Jean wide leg",
+  "estrategias_productos": [
+    {
+      "producto": "Jean wide leg",
+      "unidades_vendidas": 202,
+      "ingreso_neto_ars": 8890475.17,
+      "tasa_devolucion_pct": 12.22,
+      "diagnostico_causas": [
+        "Tasa de devolución elevada (12.22%), liderada por 'Talle incorrecto' (36%) y 'No era lo esperado' (27%).",
+        "Baja penetración en canales visuales rápidos como Instagram Shopping (solo 18 unidades vendidas).",
+        "Margen bruto alto (51.4%), lo que da excelente margen financiero para aplicar promociones agresivas."
+      ],
+      "acciones_propuestas": [
+        "📏 **Actualización de Ficha de Producto:** Implementar tabla de talles interactiva con recomendaciones según tipo de cuerpo y tiro del pantalón.",
+        "📸 **Contenido Audiovisual de Calce:** Crear Reels y videos cortos con modelos de distintos talles usando el Jean Wide Leg para alinear la expectativa del cliente.",
+        "🎁 **Estrategia de Venta Cruzada (Bundle):** 'Combo Trend' -> Jean Wide Leg + Top Morley / Remera Básica con un 20% OFF en la segunda prenda.",
+        "🛍️ **Activación en Canal Físico:** Exhibir en percheros principales de Local Palermo y Córdoba con cartel de 'Probátelo hoy y llévate un voucher del 15%'."
+      ],
+      "tipo_campana": "Campaña de Fiel Expectativa y Venta Cruzada",
+      "combo_sugerido": "Jean wide leg + Top morley"
+    },
+    {
+      "producto": "Jean recto",
+      "unidades_vendidas": 202,
+      "ingreso_neto_ars": 8757889.72,
+      "tasa_devolucion_pct": 8.38,
+      "diagnostico_causas": [
+        "Baja rotación general (202 unidades), compitiendo de manera directa con otros modelos de jeans.",
+        "Tasa de devolución moderada (8.38%)."
+      ],
+      "acciones_propuestas": [
+        "👖 **Posicionamiento 'Básico Infaltable':** Reorganizar la categoría 'Jeans' colocándolo como prenda de fondo de armario apta para todo andar.",
+        "💳 **Incentivo de Pago:** Ofrecer hasta 6 cuotas sin interés exclusivas en canales digitales para destrabar la decisión de compra."
+      ],
+      "tipo_campana": "Promoción de Cuotas y Fondo de Armario",
+      "combo_sugerido": "Jean recto + Camisa lino"
+    },
+    {
+      "producto": "Pollera denim",
+      "unidades_vendidas": 203,
+      "ingreso_neto_ars": 7078658.14,
+      "tasa_devolucion_pct": 10.33,
+      "diagnostico_causas": [
+        "Tasa de devolución del 10.33%.",
+        "Ventas concentradas en temporada Primavera-Verano, cayendo drásticamente en otoño."
+      ],
+      "acciones_propuestas": [
+        "❄️ **Estrategia de Transición de Temporada:** Comunicar en redes sociales cómo combinar la pollera denim con medias cancanes, buzos y botas para otoño.",
+        "🏷️ **Descuento de Fin de Temporada:** Aplicar 25% OFF en compra directa para rotar el stock antes del cambio de colección."
+      ],
+      "tipo_campana": "Liquidación y Contenido Outfits de Transición",
+      "combo_sugerido": "Pollera denim + Sweaters / Buzos"
+    },
+    {
+      "producto": "Cinturón clásico",
+      "unidades_vendidas": 208,
+      "ingreso_neto_ars": 3806573.65,
+      "tasa_devolucion_pct": 8.15,
+      "diagnostico_causas": [
+        "Bajo ticket absoluto ($3.8M en ingresos totales), aunque tiene el margen bruto más alto (63.12%).",
+        "Se compra de forma aislada y no como complemento directo en el checkout."
+      ],
+      "acciones_propuestas": [
+        "🛒 **Order Bump / In-Checkout Add-on:** Sugerir el cinturón con 30% OFF en el carrito cuando el cliente agrega cualquier pantalón.",
+        "🎁 **Regalo por Monto Mínimo:** 'Llevándote 2 prendas inferiores, te llevás el cinturón clásico a mitad de precio'."
+      ],
+      "tipo_campana": "Venta Sugerida al Checkout (Upselling/Cross-selling)",
+      "combo_sugerido": "Pantalón Sastrero + Cinturón clásico"
+    },
+    {
+      "producto": "Vestido fiesta",
+      "unidades_vendidas": 208,
+      "ingreso_neto_ars": 21159324.74,
+      "tasa_devolucion_pct": 4.84,
+      "diagnostico_causas": [
+        "Pocas unidades vendidas (208 u.) pero ALTO impacto monetario ($21.1M neto y bajo % de devolución: 4.84%).",
+        "Producto de nicho con baja frecuencia de compra."
+      ],
+      "acciones_propuestas": [
+        "✨ **Asesoramiento Personalizado por WhatsApp:** Ofrecer un botón 'Consulta de Talle y Asesoría de Eventos' atendido directamente por estilistas.",
+        "📣 **Publicidad Segmentada (Meta Ads):** Anuncios dirigidos a audiencias interesadas en eventos, casamientos y graduaciones."
+      ],
+      "tipo_campana": "Campaña de Nicho Premium & Asesoría Personalizada",
+      "combo_sugerido": "Vestido fiesta + Cartera tote / Accesorio"
+    }
+  ]
+}

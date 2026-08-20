@@ -50,6 +50,23 @@ Al ejecutar el script de análisis ([analisis_ventas.py](file:///home/sergio/Doc
 
 ---
 
+## 💡 Recomendaciones Estratégicas de IA (Fase 2)
+
+A través de [generar_estrategia_ia.py](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/generar_estrategia_ia.py) y su salida en [recomendaciones_ia.json](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/recomendaciones_ia.json), definimos las siguientes acciones priorizadas:
+
+### 👖 Acciones para `Jean wide leg` (Prioridad Máxima)
+* 📏 **Ficha de Producto e Inteligencia de Talles:** Implementar calculadora interactiva de talles y tiros de pantalón para reducir el 36% de devoluciones por talle.
+* 📸 **Contenido Audiovisual (Reels / TikTok):** Producir videos con modelos reales de diferentes estaturas mostrando la caída de la prenda ("No era lo esperado").
+* 🎁 **Estrategia de Venta Cruzada (Bundle):** *"Combo Trend"* -> Jean Wide Leg + Top Morley / Remera Básica con 20% OFF en la segunda unidad.
+* 🛍️ **Activación en Locales Físicos:** Perchero exclusivo en Palermo y Córdoba con incentivo de prueba presencial ("Probátelo y llevate 15% OFF").
+
+### 🛍️ Acciones para el resto de Productos Rezagados
+* **Cinturón clásico:** Implementar *Order Bump / Add-on* en carrito de compras (30% OFF al llevar cualquier pantalón).
+* **Pollera denim:** Lanzar campaña de outfits de transición (*Otoño-Invierno*) combinados con sweaters y botas.
+* **Vestido fiesta:** Activar canal VIP de asesoramiento personalizado por WhatsApp y pauta digital segmentada (Meta Ads para eventos).
+
+---
+
 ## 🚀 Hoja de Ruta (Roadmap)
 
 - [x] **Fase 0: Configuración Inicial**
@@ -59,9 +76,9 @@ Al ejecutar el script de análisis ([analisis_ventas.py](file:///home/sergio/Doc
   - Script en Python ([analisis_ventas.py](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/analisis_ventas.py)) para limpieza y filtrado de transacciones.
   - Métricas agregadas generadas en [resumen_productos.csv](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/resumen_productos.csv).
   - Identificación del Top 5 de productos menos vendidos y exportación de [diagnostico_estrategico.json](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/diagnostico_estrategico.json).
-- [ ] **Fase 2: Motor de Recomendación Estratégica con IA**
-  - Matriz de diagnóstico (Precio vs. Calidad vs. Devoluciones vs. Canal).
-  - Generación de estrategias de venta cruzada (Bundling), promociones focalizadas y ajuste de ficha de producto.
+- [x] **Fase 2: Motor de Recomendación Estratégica con IA**
+  - Creación del script [generar_estrategia_ia.py](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/generar_estrategia_ia.py).
+  - Matriz de diagnóstico y generación de recomendaciones en [recomendaciones_ia.json](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/recomendaciones_ia.json).
 - [ ] **Fase 3: Dashboard Interactivo Web**
   - Interfaz visual moderna para exploración interactiva del cliente.
   - Gráficos por canal, temporada y categoría.
