@@ -57,30 +57,60 @@ Se desarrolló la plataforma en [index.html](file:///home/sergio/Documents/src/p
 
 ---
 
-## 🌐 Cómo ejecutar la Suite localmente:
+## 🚀 Guía Paso a Paso: ¿Cómo descargar y usar este proyecto?
 
-1. Ejecutar en la terminal del proyecto:
-   ```bash
-   python3 -m http.server 8000
-   ```
-2. Abrir en el navegador: `http://localhost:8000`
+No necesitás ser un experto en programación para probar esta herramienta. Elegí la opción que te resulte más cómoda:
+
+### 🌟 Opción 1: Abrir el Dashboard Interactivo en 1 Clic (Sin Instalar Nada)
+1. Descargá o cloná este repositorio en tu computadora.
+2. Abrí la carpeta del proyecto.
+3. Hacé **doble clic en el archivo [index.html](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/index.html)**.
+4. ¡Listo! Se abrirá automáticamente en tu navegador (Chrome, Edge, Safari o Firefox) y podrás navegar las pestañas, chatear con la IA y probar el simulador.
 
 ---
 
-## 🚀 Hoja de Ruta (Roadmap)
+### 💻 Opción 2: Modo Servidor Local (Recomendado para Presentaciones)
+Si querés ejecutarlo como un servidor web profesional en tu máquina:
+1. Abrí tu consola / terminal en la carpeta del proyecto.
+2. Copiá y pegá el siguiente comando:
+   ```bash
+   python3 -m http.server 8000
+   ```
+3. Entrá a tu navegador e ingresá a: `http://localhost:8000`
+
+---
+
+### 🐍 Opción 3: Actualizar los Análisis de Datos en Python (Para Alumnos del Curso)
+Si querés modificar el dataset o volver a procesar las métricas de IA:
+1. Asegurate de tener Python instalado y crea un entorno virtual (opcional):
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate  # En Windows: venv\Scripts\activate
+   pip install pandas
+   ```
+2. Ejecutá el análisis 360° del Excel:
+   ```bash
+   python3 analisis_ventas.py
+   ```
+3. Ejecutá el motor de estrategias de IA:
+   ```bash
+   python3 generar_estrategia_ia.py
+   ```
+
+---
+
+## 🗺️ Hoja de Ruta del Proyecto (Roadmap)
 
 - [x] **Fase 0: Configuración Inicial**
-  - Repositorio Git y documentación inicial.
+  - Repositorio Git y documentación pedagógica.
 - [x] **Fase 1: Análisis Exploratorio de Datos (EDA)**
-  - Script de análisis inicial.
+  - Script en Python para limpieza de 5.000 ventas.
 - [x] **Fase 2: Motor de Recomendación Estratégica con IA**
-  - Matriz de diagnóstico y recomendaciones.
+  - Diagnóstico de causas y matriz estratégica.
 - [x] **Fase 3: Dashboard Web Interactivo**
-  - Dashboard web con interfaz visual.
+  - Desarrollo de interfaz moderna con Glassmorphism.
 - [x] **Fase 4: Suite 360° Completa & Consultor IA Virtual**
-  - Procesamiento de los 24 SKUs y canales en [analisis_ventas.py](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/analisis_ventas.py).
-  - Consultor Virtual de IA conversacional e integrativo en [app.js](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/app.js).
-  - Pestañas 360°, filtros avanzados y función de exportación a PDF para el cliente.
+  - Procesamiento de los 24 SKUs, canales, geografía y Chatbot de IA.
 
 ---
 
