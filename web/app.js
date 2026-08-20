@@ -1,23 +1,30 @@
-// app.js - Suite 360° de Inteligencia Comercial & Consultor IA Virtual (Motor Dual Excel / SQL)
+// app.js - Suite 360° de Inteligencia Comercial & Consultor IA Virtual
 
 let DATA_360 = null;
 let RECOMENDACIONES_DATA = [];
 
 document.addEventListener('DOMContentLoaded', async () => {
-  try {
-    const res = await fetch('recomendaciones_ia.json');
-    if (res.ok) {
-      const json = await res.json();
-      DATA_360 = json;
-      RECOMENDACIONES_DATA = json.productos_matriz;
-      initDashboard();
-    } else {
-      console.warn("Usando datos de respaldo incrustados.");
-      useFallbackData();
-      initDashboard();
+  const possiblePaths = ['web/recomendaciones_ia.json', 'data/processed/recomendaciones_ia.json', 'recomendaciones_ia.json'];
+  let loaded = false;
+
+  for (const path of possiblePaths) {
+    try {
+      const res = await fetch(path);
+      if (res.ok) {
+        const json = await res.json();
+        DATA_360 = json;
+        RECOMENDACIONES_DATA = json.productos_matriz;
+        initDashboard();
+        loaded = true;
+        break;
+      }
+    } catch (err) {
+      // Intentar siguiente ruta
     }
-  } catch (err) {
-    console.warn("Falló fetch, usando datos de respaldo.", err);
+  }
+
+  if (!loaded) {
+    console.warn("Usando datos de respaldo incrustados.");
     useFallbackData();
     initDashboard();
   }

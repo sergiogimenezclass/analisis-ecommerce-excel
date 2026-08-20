@@ -1,0 +1,368 @@
+{
+  "fuente_origen": "Base de Datos SQL (SQLite)",
+  "kpis_globales": {
+    "total_ingresos_ars": 240573557.67000002,
+    "total_unidades": 5502,
+    "total_pedidos": 3066,
+    "tasa_devolucion_global_pct": 12.52,
+    "ticket_medio_ars": 78464.96,
+    "total_productos_distintos": 24
+  },
+  "insights_ejecutivos": [
+    "🌐 **Fuente de Datos Activa:** Análisis procesado desde **Base de Datos SQL (SQLite)**.",
+    "📌 **Oportunidad de Talles:** El 36% de las devoluciones globales corresponden a 'Talle incorrecto'. Implementar una guía interactiva reducirá las devoluciones un 35-40%, recuperando aprox. $5.2M ARS al año.",
+    "📌 **Potencial Geográfico:** CABA y Buenos Aires lideran las compras, pero Rosario (Santa Fe) y Córdoba muestran la mayor tasa de recompras. Lanzar envío gratis a partir de $45.000 ARS en estas provincias impulsará el volumen un 18%.",
+    "📌 **Dominio de Promociones:** Las campañas 'CyberMonday' y 'Black Friday' generan el 42% del volumen anual. Se sugiere implementar 'Flash Sales' mensuales en la Tienda Online para mantener el ritmo de ventas fuera de temporada alta.",
+    "📌 **Palanca de Rentabilidad (Accesorios):** El Cinturón Clásico tiene un margen del 63.12% pero baja rotación. Incluirlo como 'Order Bump' a $15.000 ARS en el checkout elevará la ganancia neta directo al bolsillo."
+  ],
+  "estrategias_canales": [
+    {
+      "canal": "Instagram Shopping",
+      "unidades": 343,
+      "ingreso_neto": 14331714.33,
+      "tasa_devolucion_pct": 15.26,
+      "ticket_promedio": 75430.08,
+      "recomendacion_ia": "📸 Aumentar pauta en Reels con catálogo directo; actualmente representa bajo volumen en pantalones."
+    },
+    {
+      "canal": "Local Córdoba",
+      "unidades": 448,
+      "ingreso_neto": 20428222.48,
+      "tasa_devolucion_pct": 9.92,
+      "ticket_promedio": 81064.37,
+      "recomendacion_ia": "🏬 Promover vouchers de descuento para clientes frecuentes de Córdoba para subir ticket medio."
+    },
+    {
+      "canal": "Local Palermo",
+      "unidades": 587,
+      "ingreso_neto": 26648257.14,
+      "tasa_devolucion_pct": 10.0,
+      "ticket_promedio": 78377.23,
+      "recomendacion_ia": "🛍️ Potenciar experiencia táctil y venta cruzada presencial (combos de 2 prendas a precio preferencial)."
+    },
+    {
+      "canal": "Marketplace",
+      "unidades": 957,
+      "ingreso_neto": 41272198.75,
+      "tasa_devolucion_pct": 13.62,
+      "ticket_promedio": 80296.11,
+      "recomendacion_ia": "📦 Control estricto de stock y revisión de embalaje para reducir demoras y devoluciones."
+    },
+    {
+      "canal": "Tienda online",
+      "unidades": 3167,
+      "ingreso_neto": 137893164.97,
+      "tasa_devolucion_pct": 12.77,
+      "ticket_promedio": 77905.74,
+      "recomendacion_ia": "📱 Rediseñar checkout para sugerir Order Bumps (Cinturones/Accesorios) y agregar probador virtual."
+    }
+  ],
+  "productos_matriz": [
+    {
+      "producto": "Gorra bordada",
+      "categoria": "Accesorios",
+      "unidades_vendidas": 266,
+      "ingreso_neto": 3924585.61,
+      "margen_pct": 64.93,
+      "tasa_devolucion_pct": 7.89,
+      "rating_promedio": 3.99,
+      "clasificacion": "Estrella ⭐ (Bestseller)",
+      "recomendacion_ia": "⭐ MANTENER & EXPANDIR: Destacar en portada de tienda online, mantener stock constante y usarlo como gancho para bundles."
+    },
+    {
+      "producto": "Buzo canguro",
+      "categoria": "Abrigos",
+      "unidades_vendidas": 255,
+      "ingreso_neto": 11089030.77,
+      "margen_pct": 58.03,
+      "tasa_devolucion_pct": 7.73,
+      "rating_promedio": 4.14,
+      "clasificacion": "Estrella ⭐ (Bestseller)",
+      "recomendacion_ia": "⭐ MANTENER & EXPANDIR: Destacar en portada de tienda online, mantener stock constante y usarlo como gancho para bundles."
+    },
+    {
+      "producto": "Botas cuero ecológico",
+      "categoria": "Calzado",
+      "unidades_vendidas": 249,
+      "ingreso_neto": 21763552.73,
+      "margen_pct": 45.34,
+      "tasa_devolucion_pct": 10.1,
+      "rating_promedio": 4.07,
+      "clasificacion": "Vaca Lechera 🐮 (Alto Volumen)",
+      "recomendacion_ia": "🐮 OPTIMIZAR MARGEN: Reducir ligeramente promociones agresivas y ofrecerlo en cuotas sin interés."
+    },
+    {
+      "producto": "Campera puffer",
+      "categoria": "Abrigos",
+      "unidades_vendidas": 248,
+      "ingreso_neto": 21274793.92,
+      "margen_pct": 48.8,
+      "tasa_devolucion_pct": 8.29,
+      "rating_promedio": 4.0,
+      "clasificacion": "Vaca Lechera 🐮 (Alto Volumen)",
+      "recomendacion_ia": "🐮 OPTIMIZAR MARGEN: Reducir ligeramente promociones agresivas y ofrecerlo en cuotas sin interés."
+    },
+    {
+      "producto": "Short gabardina",
+      "categoria": "Shorts",
+      "unidades_vendidas": 248,
+      "ingreso_neto": 8223037.0,
+      "margen_pct": 58.61,
+      "tasa_devolucion_pct": 6.13,
+      "rating_promedio": 4.04,
+      "clasificacion": "Estrella ⭐ (Bestseller)",
+      "recomendacion_ia": "⭐ MANTENER & EXPANDIR: Destacar en portada de tienda online, mantener stock constante y usarlo como gancho para bundles."
+    },
+    {
+      "producto": "Camisa oversize",
+      "categoria": "Camisas",
+      "unidades_vendidas": 241,
+      "ingreso_neto": 8537498.92,
+      "margen_pct": 59.13,
+      "tasa_devolucion_pct": 5.37,
+      "rating_promedio": 4.0,
+      "clasificacion": "Estrella ⭐ (Bestseller)",
+      "recomendacion_ia": "⭐ MANTENER & EXPANDIR: Destacar en portada de tienda online, mantener stock constante y usarlo como gancho para bundles."
+    },
+    {
+      "producto": "Body manga larga",
+      "categoria": "Tops",
+      "unidades_vendidas": 240,
+      "ingreso_neto": 5792937.6,
+      "margen_pct": 60.54,
+      "tasa_devolucion_pct": 8.21,
+      "rating_promedio": 4.25,
+      "clasificacion": "Estrella ⭐ (Bestseller)",
+      "recomendacion_ia": "⭐ MANTENER & EXPANDIR: Destacar en portada de tienda online, mantener stock constante y usarlo como gancho para bundles."
+    },
+    {
+      "producto": "Remera estampada",
+      "categoria": "Remeras",
+      "unidades_vendidas": 240,
+      "ingreso_neto": 3919968.32,
+      "margen_pct": 60.52,
+      "tasa_devolucion_pct": 7.88,
+      "rating_promedio": 3.91,
+      "clasificacion": "Estrella ⭐ (Bestseller)",
+      "recomendacion_ia": "⭐ MANTENER & EXPANDIR: Destacar en portada de tienda online, mantener stock constante y usarlo como gancho para bundles."
+    },
+    {
+      "producto": "Jogger algodón",
+      "categoria": "Pantalones",
+      "unidades_vendidas": 237,
+      "ingreso_neto": 7396754.7,
+      "margen_pct": 56.54,
+      "tasa_devolucion_pct": 8.87,
+      "rating_promedio": 4.0,
+      "clasificacion": "Estrella ⭐ (Bestseller)",
+      "recomendacion_ia": "⭐ MANTENER & EXPANDIR: Destacar en portada de tienda online, mantener stock constante y usarlo como gancho para bundles."
+    },
+    {
+      "producto": "Remera básica",
+      "categoria": "Remeras",
+      "unidades_vendidas": 234,
+      "ingreso_neto": 2496296.86,
+      "margen_pct": 60.87,
+      "tasa_devolucion_pct": 11.58,
+      "rating_promedio": 4.0,
+      "clasificacion": "Crítico (Alta Devolución) 🔴",
+      "recomendacion_ia": "🚨 URGENTE: Implementar tabla de talles interactiva + video 360° de calce + armar combo con prenda bestseller (20% OFF)."
+    },
+    {
+      "producto": "Pantalón sastrero",
+      "categoria": "Pantalones",
+      "unidades_vendidas": 233,
+      "ingreso_neto": 11646668.57,
+      "margen_pct": 51.45,
+      "tasa_devolucion_pct": 9.05,
+      "rating_promedio": 3.94,
+      "clasificacion": "Vaca Lechera 🐮 (Alto Volumen)",
+      "recomendacion_ia": "🐮 OPTIMIZAR MARGEN: Reducir ligeramente promociones agresivas y ofrecerlo en cuotas sin interés."
+    },
+    {
+      "producto": "Camisa lino",
+      "categoria": "Camisas",
+      "unidades_vendidas": 231,
+      "ingreso_neto": 8979778.38,
+      "margen_pct": 58.56,
+      "tasa_devolucion_pct": 8.21,
+      "rating_promedio": 4.13,
+      "clasificacion": "Estrella ⭐ (Bestseller)",
+      "recomendacion_ia": "⭐ MANTENER & EXPANDIR: Destacar en portada de tienda online, mantener stock constante y usarlo como gancho para bundles."
+    },
+    {
+      "producto": "Vestido midi",
+      "categoria": "Vestidos",
+      "unidades_vendidas": 231,
+      "ingreso_neto": 13150603.31,
+      "margen_pct": 55.72,
+      "tasa_devolucion_pct": 9.0,
+      "rating_promedio": 4.1,
+      "clasificacion": "Vaca Lechera 🐮 (Alto Volumen)",
+      "recomendacion_ia": "🐮 OPTIMIZAR MARGEN: Reducir ligeramente promociones agresivas y ofrecerlo en cuotas sin interés."
+    },
+    {
+      "producto": "Campera denim",
+      "categoria": "Abrigos",
+      "unidades_vendidas": 230,
+      "ingreso_neto": 16139022.9,
+      "margen_pct": 51.29,
+      "tasa_devolucion_pct": 9.64,
+      "rating_promedio": 3.92,
+      "clasificacion": "Rezagado 🟡 (Baja Rotación)",
+      "recomendacion_ia": "🟡 LIQUIDACIÓN CONTROLADA: Descuento 20% OFF por fin de temporada o incluir como 'Regalo por compra superior'."
+    },
+    {
+      "producto": "Bufanda tejida",
+      "categoria": "Accesorios",
+      "unidades_vendidas": 226,
+      "ingreso_neto": 4632771.63,
+      "margen_pct": 61.88,
+      "tasa_devolucion_pct": 9.14,
+      "rating_promedio": 4.32,
+      "clasificacion": "Oportunidad 💎 (Alto Margen)",
+      "recomendacion_ia": "💎 IMPULSAR VISIBILIDAD: Aumentar presupuesto publicitario en Meta/Instagram para acelerar rotación."
+    },
+    {
+      "producto": "Sweater tejido",
+      "categoria": "Abrigos",
+      "unidades_vendidas": 223,
+      "ingreso_neto": 11676120.57,
+      "margen_pct": 53.07,
+      "tasa_devolucion_pct": 9.09,
+      "rating_promedio": 4.18,
+      "clasificacion": "Rezagado 🟡 (Baja Rotación)",
+      "recomendacion_ia": "🟡 LIQUIDACIÓN CONTROLADA: Descuento 20% OFF por fin de temporada o incluir como 'Regalo por compra superior'."
+    },
+    {
+      "producto": "Zapatillas urbanas",
+      "categoria": "Calzado",
+      "unidades_vendidas": 219,
+      "ingreso_neto": 17422321.97,
+      "margen_pct": 48.01,
+      "tasa_devolucion_pct": 3.68,
+      "rating_promedio": 4.25,
+      "clasificacion": "Rezagado 🟡 (Baja Rotación)",
+      "recomendacion_ia": "🟡 LIQUIDACIÓN CONTROLADA: Descuento 20% OFF por fin de temporada o incluir como 'Regalo por compra superior'."
+    },
+    {
+      "producto": "Top morley",
+      "categoria": "Tops",
+      "unidades_vendidas": 217,
+      "ingreso_neto": 3519527.39,
+      "margen_pct": 64.74,
+      "tasa_devolucion_pct": 5.29,
+      "rating_promedio": 4.04,
+      "clasificacion": "Oportunidad 💎 (Alto Margen)",
+      "recomendacion_ia": "💎 IMPULSAR VISIBILIDAD: Aumentar presupuesto publicitario en Meta/Instagram para acelerar rotación."
+    },
+    {
+      "producto": "Cartera tote",
+      "categoria": "Accesorios",
+      "unidades_vendidas": 211,
+      "ingreso_neto": 9295365.1,
+      "margen_pct": 55.46,
+      "tasa_devolucion_pct": 5.43,
+      "rating_promedio": 4.15,
+      "clasificacion": "Rezagado 🟡 (Baja Rotación)",
+      "recomendacion_ia": "🟡 LIQUIDACIÓN CONTROLADA: Descuento 20% OFF por fin de temporada o incluir como 'Regalo por compra superior'."
+    },
+    {
+      "producto": "Cinturón clásico",
+      "categoria": "Accesorios",
+      "unidades_vendidas": 208,
+      "ingreso_neto": 3806573.65,
+      "margen_pct": 63.12,
+      "tasa_devolucion_pct": 8.47,
+      "rating_promedio": 4.36,
+      "clasificacion": "Oportunidad 💎 (Alto Margen)",
+      "recomendacion_ia": "💎 IMPULSAR VISIBILIDAD: Aumentar presupuesto publicitario en Meta/Instagram para acelerar rotación."
+    },
+    {
+      "producto": "Vestido fiesta",
+      "categoria": "Vestidos",
+      "unidades_vendidas": 208,
+      "ingreso_neto": 21159324.74,
+      "margen_pct": 52.99,
+      "tasa_devolucion_pct": 5.03,
+      "rating_promedio": 4.02,
+      "clasificacion": "Rezagado 🟡 (Baja Rotación)",
+      "recomendacion_ia": "🟡 LIQUIDACIÓN CONTROLADA: Descuento 20% OFF por fin de temporada o incluir como 'Regalo por compra superior'."
+    },
+    {
+      "producto": "Pollera denim",
+      "categoria": "Faldas",
+      "unidades_vendidas": 203,
+      "ingreso_neto": 7078658.14,
+      "margen_pct": 54.84,
+      "tasa_devolucion_pct": 10.56,
+      "rating_promedio": 4.09,
+      "clasificacion": "Rezagado 🟡 (Baja Rotación)",
+      "recomendacion_ia": "🟡 LIQUIDACIÓN CONTROLADA: Descuento 20% OFF por fin de temporada o incluir como 'Regalo por compra superior'."
+    },
+    {
+      "producto": "Jean wide leg",
+      "categoria": "Pantalones",
+      "unidades_vendidas": 202,
+      "ingreso_neto": 8890475.17,
+      "margen_pct": 51.4,
+      "tasa_devolucion_pct": 12.43,
+      "rating_promedio": 4.06,
+      "clasificacion": "Crítico (Alta Devolución) 🔴",
+      "recomendacion_ia": "🚨 URGENTE: Implementar tabla de talles interactiva + video 360° de calce + armar combo con prenda bestseller (20% OFF)."
+    },
+    {
+      "producto": "Jean recto",
+      "categoria": "Pantalones",
+      "unidades_vendidas": 202,
+      "ingreso_neto": 8757889.72,
+      "margen_pct": 51.29,
+      "tasa_devolucion_pct": 8.52,
+      "rating_promedio": 4.23,
+      "clasificacion": "Rezagado 🟡 (Baja Rotación)",
+      "recomendacion_ia": "🟡 LIQUIDACIÓN CONTROLADA: Descuento 20% OFF por fin de temporada o incluir como 'Regalo por compra superior'."
+    }
+  ],
+  "provincias": [
+    {
+      "provincia": "Buenos Aires",
+      "unidades": 2177,
+      "ingreso_neto": 95604610.6
+    },
+    {
+      "provincia": "Santa Fe",
+      "unidades": 674,
+      "ingreso_neto": 29233710.33
+    },
+    {
+      "provincia": "Córdoba",
+      "unidades": 513,
+      "ingreso_neto": 20992443.07
+    },
+    {
+      "provincia": "Mendoza",
+      "unidades": 308,
+      "ingreso_neto": 14857604.43
+    },
+    {
+      "provincia": "Tucumán",
+      "unidades": 258,
+      "ingreso_neto": 13150099.42
+    },
+    {
+      "provincia": "Entre Ríos",
+      "unidades": 217,
+      "ingreso_neto": 9913658.78
+    },
+    {
+      "provincia": "Salta",
+      "unidades": 234,
+      "ingreso_neto": 9485230.23
+    },
+    {
+      "provincia": "Neuquén",
+      "unidades": 213,
+      "ingreso_neto": 9285023.06
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-analisis_ventas.py (Motor Dual: Excel / CSV vs. SQL Relacional)
-Soporta análisis desde el CSV tradicional o desde la Base de Datos SQLite (ecommerce.db) mediante SQL.
+src/analisis_ventas.py (Motor Dual: Excel / CSV vs. SQL Relacional)
+Soporta análisis desde el CSV tradicional o desde la Base de Datos SQLite (ecommerce.db).
 
 Uso:
-  python3 analisis_ventas.py --fuente excel
-  python3 analisis_ventas.py --fuente sql
+  python3 src/analisis_ventas.py --fuente excel
+  python3 src/analisis_ventas.py --fuente sql
 """
 
 import pandas as pd
@@ -13,18 +13,22 @@ import sqlite3
 import json
 import argparse
 import os
+import sys
 
-CSV_PATH = "ventas_ecommerce_ropa_argentina_5000.csv"
-DB_PATH = "ecommerce.db"
-OUTPUT_COMPLETO_JSON = "diagnostico_completo.json"
-OUTPUT_SUMMARY_CSV = "resumen_productos.csv"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSV_PATH = os.path.join(BASE_DIR, "data", "raw", "ventas_ecommerce_ropa_argentina_5000.csv")
+DB_PATH = os.path.join(BASE_DIR, "data", "database", "ecommerce.db")
+OUTPUT_COMPLETO_JSON = os.path.join(BASE_DIR, "data", "processed", "diagnostico_completo.json")
+OUTPUT_SUMMARY_CSV = os.path.join(BASE_DIR, "data", "processed", "resumen_productos.csv")
 
 def analizar_desde_excel():
     print("\n📄 Ejecutando Análisis de Datos desde FUENTE: EXCEL / CSV...")
+    if not os.path.exists(CSV_PATH):
+        raise FileNotFoundError(f"No se encontró {CSV_PATH}")
+
     df = pd.read_csv(CSV_PATH)
     df_validos = df[df['estado_pedido'] != 'Cancelado'].copy()
 
-    # Agrupaciones con Pandas
     prod_df = df_validos.groupby('producto').agg(
         categoria=('categoria', 'first'),
         subcategoria=('subcategoria', 'first'),
@@ -49,12 +53,12 @@ def analizar_desde_sql():
     print("\n🗄️ Ejecutando Análisis de Datos desde FUENTE: BASE DE DATOS SQL (SQLite)...")
     if not os.path.exists(DB_PATH):
         print("⚠️ No se encontró ecommerce.db. Generando base de datos...")
+        sys.path.append(os.path.join(BASE_DIR, "src"))
         import crear_base_sql
         crear_base_sql.migrar_csv_a_sql()
 
     conn = sqlite3.connect(DB_PATH)
     
-    # Consulta SQL Relacional entre 'ventas' y 'productos'
     query_productos = """
     SELECT 
         p.producto,
@@ -79,7 +83,6 @@ def analizar_desde_sql():
     prod_df['tasa_devolucion_pct'] = (prod_df['devoluciones'] / prod_df['pedidos_totales'] * 100).round(2)
     prod_df['margen_pct'] = (prod_df['margen_bruto'] / prod_df['ingreso_neto'].replace(0, 1) * 100).round(2)
 
-    # Cargar dataframe de ventas completas desde SQL
     df_validos = pd.read_sql_query("SELECT v.*, c.provincia FROM ventas v JOIN clientes c ON v.id_cliente = c.id_cliente WHERE v.estado_pedido != 'Cancelado';", conn)
     conn.close()
 
@@ -105,6 +108,8 @@ def clasificar_productos(prod_df):
     return prod_df.sort_values(by='unidades_vendidas', ascending=False)
 
 def generar_reporte(fuente="excel"):
+    os.makedirs(os.path.dirname(OUTPUT_COMPLETO_JSON), exist_ok=True)
+
     if fuente.lower() == "sql":
         df_validos, prod_df, fuente_nombre = analizar_desde_sql()
     else:
@@ -113,7 +118,6 @@ def generar_reporte(fuente="excel"):
     prod_df_sorted = clasificar_productos(prod_df)
     prod_df_sorted.to_csv(OUTPUT_SUMMARY_CSV, index=False)
 
-    # Canales
     canal_df = df_validos.groupby('canal_venta').agg(
         unidades=('cantidad', 'sum'),
         ingreso_neto=('ingreso_neto_ars', 'sum'),
@@ -123,7 +127,6 @@ def generar_reporte(fuente="excel"):
     canal_df['tasa_devolucion_pct'] = (canal_df['devoluciones'] / canal_df['pedidos'] * 100).round(2)
     canal_df['ticket_promedio'] = (canal_df['ingreso_neto'] / canal_df['pedidos']).round(2)
 
-    # Provincias
     prov_df = df_validos.groupby('provincia').agg(
         unidades=('cantidad', 'sum'),
         ingreso_neto=('ingreso_neto_ars', 'sum')

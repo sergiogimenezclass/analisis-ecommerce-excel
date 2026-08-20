@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """
-generar_estrategia_ia.py
+src/generar_estrategia_ia.py
 Motor de Inteligencia de Negocio & Recomendaciones 360° para la Tienda de Ropa.
-Procesa diagnostico_completo.json y genera recomendaciones preservando la fuente de origen (Excel vs SQL).
+Procesa data/processed/diagnostico_completo.json y genera data/processed/recomendaciones_ia.json.
 """
 
 import json
 import os
 
-INPUT_COMPLETO = "diagnostico_completo.json"
-OUTPUT_RECOMENDACIONES = "recomendaciones_ia.json"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INPUT_COMPLETO = os.path.join(BASE_DIR, "data", "processed", "diagnostico_completo.json")
+OUTPUT_RECOMENDACIONES = os.path.join(BASE_DIR, "data", "processed", "recomendaciones_ia.json")
+OUTPUT_WEB_RECOMENDACIONES = os.path.join(BASE_DIR, "web", "recomendaciones_ia.json")
 
 def generar_estrategia_360():
     if not os.path.exists(INPUT_COMPLETO):
-        raise FileNotFoundError(f"Debe ejecutar analisis_ventas.py primero para generar {INPUT_COMPLETO}")
+        raise FileNotFoundError(f"Debe ejecutar src/analisis_ventas.py primero para generar {INPUT_COMPLETO}")
 
     with open(INPUT_COMPLETO, 'r', encoding='utf-8') as f:
         diag = json.load(f)
@@ -23,7 +25,6 @@ def generar_estrategia_360():
     provincias = diag.get("provincias", [])
     fuente_origen = diag.get("fuente_origen", "Excel / CSV")
 
-    # 1. Estrategia por Canales
     estrategias_canales = []
     for c in canales:
         canal_nom = c["canal_venta"]
@@ -52,7 +53,6 @@ def generar_estrategia_360():
             "recomendacion_ia": accion
         })
 
-    # 2. Recomendaciones por Producto (24 Productos)
     recomendaciones_productos = []
     for p in productos:
         nombre = p["producto"]
@@ -84,7 +84,6 @@ def generar_estrategia_360():
             "recomendacion_ia": rec
         })
 
-    # 3. Resumen de Insights Ejecutivos
     insights_ejecutivos = [
         f"🌐 **Fuente de Datos Activa:** Análisis procesado desde **{fuente_origen}**.",
         "📌 **Oportunidad de Talles:** El 36% de las devoluciones globales corresponden a 'Talle incorrecto'. Implementar una guía interactiva reducirá las devoluciones un 35-40%, recuperando aprox. $5.2M ARS al año.",
@@ -102,14 +101,20 @@ def generar_estrategia_360():
         "provincias": provincias[:8]
     }
 
+    os.makedirs(os.path.dirname(OUTPUT_RECOMENDACIONES), exist_ok=True)
     with open(OUTPUT_RECOMENDACIONES, 'w', encoding='utf-8') as f:
+        json.dump(resultado, f, ensure_ascii=False, indent=2)
+
+    # Copia auxiliar en web/ para facil acceso estatico
+    os.makedirs(os.path.dirname(OUTPUT_WEB_RECOMENDACIONES), exist_ok=True)
+    with open(OUTPUT_WEB_RECOMENDACIONES, 'w', encoding='utf-8') as f:
         json.dump(resultado, f, ensure_ascii=False, indent=2)
 
     print("=" * 70)
     print(f" 💡 MOTOR DE INTELIGENCIA DE NEGOCIO (FUENTE: {fuente_origen})")
     print("=" * 70)
     print(f"✅ Se procesaron {len(recomendaciones_productos)} productos y {len(estrategias_canales)} canales.")
-    print(f"📄 Guardado en '{OUTPUT_RECOMENDACIONES}'")
+    print(f"📄 Guardado en '{OUTPUT_RECOMENDACIONES}' y '{OUTPUT_WEB_RECOMENDACIONES}'")
 
     return resultado
 

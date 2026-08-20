@@ -1,36 +1,35 @@
 #!/usr/bin/env python3
 """
-crear_base_sql.py
-Migra los datos planos de ventas_ecommerce_ropa_argentina_5000.csv a una 
-Base de Datos Relacional SQLite (ecommerce.db) normalizada en 3 tablas:
-  1. clientes
-  2. productos
-  3. ventas
+src/crear_base_sql.py
+Migra los datos planos de data/raw/ventas_ecommerce_ropa_argentina_5000.csv a una 
+Base de Datos Relacional SQLite (data/database/ecommerce.db) normalizada en 3 tablas.
 """
 
 import sqlite3
 import pandas as pd
 import os
 
-CSV_PATH = "ventas_ecommerce_ropa_argentina_5000.csv"
-DB_PATH = "ecommerce.db"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSV_PATH = os.path.join(BASE_DIR, "data", "raw", "ventas_ecommerce_ropa_argentina_5000.csv")
+DB_PATH = os.path.join(BASE_DIR, "data", "database", "ecommerce.db")
 
 def migrar_csv_a_sql():
     if not os.path.exists(CSV_PATH):
         raise FileNotFoundError(f"No se encontró el archivo {CSV_PATH}")
 
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+
     print("=" * 70)
-    print(" 🗄️ CREANDO BASE DE DATOS SQL RELACIONAL (ecommerce.db)")
+    print(" 🗄️ CREANDO BASE DE DATOS SQL RELACIONAL (data/database/ecommerce.db)")
     print("=" * 70)
 
     df = pd.read_csv(CSV_PATH)
     print(f"📄 Dataset fuente cargado: {len(df):,} filas.")
 
-    # Conectar a SQLite
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
 
-    # 1. Crear Tabla CLIENTES (Normalizada)
+    # 1. Tabla CLIENTES
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS clientes (
         id_cliente TEXT PRIMARY KEY,
@@ -43,7 +42,7 @@ def migrar_csv_a_sql():
     );
     """)
 
-    # 2. Crear Tabla PRODUCTOS (Normalizada)
+    # 2. Tabla PRODUCTOS
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS productos (
         sku TEXT PRIMARY KEY,
@@ -58,7 +57,7 @@ def migrar_csv_a_sql():
     );
     """)
 
-    # 3. Crear Tabla VENTAS (Transaccional)
+    # 3. Tabla VENTAS
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS ventas (
         id_linea TEXT PRIMARY KEY,
@@ -95,12 +94,12 @@ def migrar_csv_a_sql():
     df_clientes = df[['id_cliente', 'genero_cliente', 'rango_edad', 'ciudad', 'provincia', 'pais', 'cliente_nuevo']].drop_duplicates(subset=['id_cliente']).copy()
     df_clientes.columns = ['id_cliente', 'genero', 'rango_edad', 'ciudad', 'provincia', 'pais', 'cliente_nuevo']
     df_clientes.to_sql('clientes', conn, if_exists='replace', index=False)
-    print(f"✅ Tabla 'clientes' creada y poblada con {len(df_clientes):,} registros únicos.")
+    print(f"✅ Tabla 'clientes' poblada con {len(df_clientes):,} registros únicos.")
 
     # --- POBLAR TABLA PRODUCTOS ---
     df_prods = df[['sku', 'producto', 'categoria', 'subcategoria', 'temporada', 'color', 'talle', 'precio_unitario_ars', 'costo_unitario_ars']].drop_duplicates(subset=['sku']).copy()
     df_prods.to_sql('productos', conn, if_exists='replace', index=False)
-    print(f"✅ Tabla 'productos' creada y poblada con {len(df_prods):,} SKUs únicos.")
+    print(f"✅ Tabla 'productos' poblada con {len(df_prods):,} SKUs únicos.")
 
     # --- POBLAR TABLA VENTAS ---
     df_ventas = df[[
@@ -112,7 +111,7 @@ def migrar_csv_a_sql():
         'plazo_entrega_dias', 'devuelto', 'motivo_devolucion', 'calificacion_cliente'
     ]].copy()
     df_ventas.to_sql('ventas', conn, if_exists='replace', index=False)
-    print(f"✅ Tabla 'ventas' creada y poblada con {len(df_ventas):,} transacciones.")
+    print(f"✅ Tabla 'ventas' poblada con {len(df_ventas):,} transacciones.")
 
     conn.commit()
     conn.close()
