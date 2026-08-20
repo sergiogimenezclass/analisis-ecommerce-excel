@@ -67,6 +67,24 @@ A través de [generar_estrategia_ia.py](file:///home/sergio/Documents/src/progra
 
 ---
 
+## 💻 Dashboard Web Interactivo (Fase 3)
+
+Se desarrolló un **Dashboard de Inteligencia Comercial** ([index.html](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/index.html)) con estética oscura premium (*Glassmorphism*):
+
+* **KPI Cards Dinámicos:** Muestra métricas clave en tiempo real.
+* **Gráficos Interactivos (Chart.js):** Desglose por canal de ventas y motivos de devolución.
+* **Tabla de Productos con Buscador:** Permite filtrar y seleccionar productos para cargar sus recomendaciones de IA.
+* **Simulador de Impacto Estratégico:** Proyecta la recuperación de ingresos y unidades ajustando descuentos, estrategias combo y guías de talles.
+
+### 🌐 Cómo ejecutar el Dashboard localmente:
+1. En la consola del proyecto, ejecutar:
+   ```bash
+   python3 -m http.server 8000
+   ```
+2. Abrir en el navegador: `http://localhost:8000`
+
+---
+
 ## 🚀 Hoja de Ruta (Roadmap)
 
 - [x] **Fase 0: Configuración Inicial**
@@ -79,18 +97,19 @@ A través de [generar_estrategia_ia.py](file:///home/sergio/Documents/src/progra
 - [x] **Fase 2: Motor de Recomendación Estratégica con IA**
   - Creación del script [generar_estrategia_ia.py](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/generar_estrategia_ia.py).
   - Matriz de diagnóstico y generación de recomendaciones en [recomendaciones_ia.json](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/recomendaciones_ia.json).
-- [ ] **Fase 3: Dashboard Interactivo Web**
-  - Interfaz visual moderna para exploración interactiva del cliente.
-  - Gráficos por canal, temporada y categoría.
-  - Simulación de impacto de estrategias en tiempo real.
+- [x] **Fase 3: Dashboard Interactivo Web**
+  - Interfaz visual moderna ([index.html](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/index.html), [styles.css](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/styles.css), [app.js](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/app.js)).
+  - Gráficos interactivos por canal y motivos de devolución.
+  - Simulador de impacto estratégico en tiempo real.
 
 ---
 
 ## 🛠️ Tecnologías Utilizadas
 
-* **Python 3 / Pandas** (Procesamiento de datos).
+* **Python 3 / Pandas** (Procesamiento de datos y EDA).
 * **Git** (Control de versiones incremental).
-* **HTML / Vanilla CSS / JavaScript** (Dashboard interactivo).
+* **HTML5 / Vanilla CSS3 / JavaScript (ES6)** (Dashboard interactivo con Glassmorphism).
+* **Chart.js** (Visualización de datos dinámicos).
 
 ---
 
