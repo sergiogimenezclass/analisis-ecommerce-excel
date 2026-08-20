@@ -1,4 +1,5 @@
 {
+  "fuente_origen": "Base de Datos SQL (SQLite)",
   "kpis_globales": {
     "total_ingresos_ars": 240573557.67000002,
     "total_unidades": 5502,
@@ -21,7 +22,6 @@
       "margen_bruto": 2548360.63,
       "devoluciones": 18,
       "rating_promedio": 3.99,
-      "precio_unidad": 18705.08,
       "tasa_devolucion_pct": 7.89,
       "margen_pct": 64.93,
       "clasificacion": "Estrella ⭐ (Bestseller)"
@@ -39,7 +39,6 @@
       "margen_bruto": 6435508.08,
       "devoluciones": 17,
       "rating_promedio": 4.14,
-      "precio_unidad": 54711.42,
       "tasa_devolucion_pct": 7.73,
       "margen_pct": 58.03,
       "clasificacion": "Estrella ⭐ (Bestseller)"
@@ -57,7 +56,6 @@
       "margen_bruto": 9868243.82,
       "devoluciones": 21,
       "rating_promedio": 4.07,
-      "precio_unidad": 114322.94,
       "tasa_devolucion_pct": 10.1,
       "margen_pct": 45.34,
       "clasificacion": "Vaca Lechera 🐮 (Alto Volumen)"
@@ -70,12 +68,11 @@
       "pedidos_totales": 205,
       "ingreso_bruto": 27054875.58,
       "descuentos": 1368703.82,
-      "ingreso_neto": 21274793.919999998,
+      "ingreso_neto": 21274793.92,
       "costo_total": 10861630.94,
       "margen_bruto": 10382889.28,
       "devoluciones": 17,
       "rating_promedio": 4.0,
-      "precio_unidad": 108160.05,
       "tasa_devolucion_pct": 8.29,
       "margen_pct": 48.8,
       "clasificacion": "Vaca Lechera 🐮 (Alto Volumen)"
@@ -87,13 +84,12 @@
       "unidades_vendidas": 248,
       "pedidos_totales": 212,
       "ingreso_bruto": 9703136.74,
-      "descuentos": 503024.83999999997,
+      "descuentos": 503024.84,
       "ingreso_neto": 8223037.0,
       "costo_total": 3381952.85,
       "margen_bruto": 4819262.8,
       "devoluciones": 13,
       "rating_promedio": 4.04,
-      "precio_unidad": 39310.36,
       "tasa_devolucion_pct": 6.13,
       "margen_pct": 58.61,
       "clasificacion": "Estrella ⭐ (Bestseller)"
@@ -111,7 +107,6 @@
       "margen_bruto": 5048520.41,
       "devoluciones": 11,
       "rating_promedio": 4.0,
-      "precio_unidad": 42934.42,
       "tasa_devolucion_pct": 5.37,
       "margen_pct": 59.13,
       "clasificacion": "Estrella ⭐ (Bestseller)"
@@ -129,7 +124,6 @@
       "margen_bruto": 3506993.5,
       "devoluciones": 17,
       "rating_promedio": 4.25,
-      "precio_unidad": 30371.63,
       "tasa_devolucion_pct": 8.21,
       "margen_pct": 60.54,
       "clasificacion": "Estrella ⭐ (Bestseller)"
@@ -147,7 +141,6 @@
       "margen_bruto": 2372462.72,
       "devoluciones": 16,
       "rating_promedio": 3.91,
-      "precio_unidad": 20536.99,
       "tasa_devolucion_pct": 7.88,
       "margen_pct": 60.52,
       "clasificacion": "Estrella ⭐ (Bestseller)"
@@ -162,10 +155,9 @@
       "descuentos": 532081.78,
       "ingreso_neto": 7396754.7,
       "costo_total": 3187496.25,
-      "margen_bruto": 4182035.2600000002,
+      "margen_bruto": 4182035.26,
       "devoluciones": 18,
       "rating_promedio": 4.0,
-      "precio_unidad": 39270.99,
       "tasa_devolucion_pct": 8.87,
       "margen_pct": 56.54,
       "clasificacion": "Estrella ⭐ (Bestseller)"
@@ -183,7 +175,6 @@
       "margen_bruto": 1519613.96,
       "devoluciones": 22,
       "rating_promedio": 4.0,
-      "precio_unidad": 15539.96,
       "tasa_devolucion_pct": 11.58,
       "margen_pct": 60.87,
       "clasificacion": "Crítico (Alta Devolución) 🔴"
@@ -201,7 +192,6 @@
       "margen_bruto": 5992452.04,
       "devoluciones": 18,
       "rating_promedio": 3.94,
-      "precio_unidad": 64931.26,
       "tasa_devolucion_pct": 9.05,
       "margen_pct": 51.45,
       "clasificacion": "Vaca Lechera 🐮 (Alto Volumen)"
@@ -218,8 +208,7 @@
       "costo_total": 3699250.04,
       "margen_bruto": 5258637.06,
       "devoluciones": 16,
-      "rating_promedio": 4.12,
-      "precio_unidad": 47900.15,
+      "rating_promedio": 4.13,
       "tasa_devolucion_pct": 8.21,
       "margen_pct": 58.56,
       "clasificacion": "Estrella ⭐ (Bestseller)"
@@ -237,7 +226,6 @@
       "margen_bruto": 7327167.94,
       "devoluciones": 18,
       "rating_promedio": 4.1,
-      "precio_unidad": 70764.18,
       "tasa_devolucion_pct": 9.0,
       "margen_pct": 55.72,
       "clasificacion": "Vaca Lechera 🐮 (Alto Volumen)"
@@ -255,7 +243,6 @@
       "margen_bruto": 8277713.71,
       "devoluciones": 19,
       "rating_promedio": 3.92,
-      "precio_unidad": 90469.0,
       "tasa_devolucion_pct": 9.64,
       "margen_pct": 51.29,
       "clasificacion": "Rezagado 🟡 (Baja Rotación)"
@@ -273,7 +260,6 @@
       "margen_bruto": 2866948.43,
       "devoluciones": 18,
       "rating_promedio": 4.32,
-      "precio_unidad": 26534.84,
       "tasa_devolucion_pct": 9.14,
       "margen_pct": 61.88,
       "clasificacion": "Oportunidad 💎 (Alto Margen)"
@@ -291,7 +277,6 @@
       "margen_bruto": 6196652.69,
       "devoluciones": 18,
       "rating_promedio": 4.18,
-      "precio_unidad": 68820.01,
       "tasa_devolucion_pct": 9.09,
       "margen_pct": 53.07,
       "clasificacion": "Rezagado 🟡 (Baja Rotación)"
@@ -309,7 +294,6 @@
       "margen_bruto": 8364991.6,
       "devoluciones": 7,
       "rating_promedio": 4.25,
-      "precio_unidad": 89227.84,
       "tasa_devolucion_pct": 3.68,
       "margen_pct": 48.01,
       "clasificacion": "Rezagado 🟡 (Baja Rotación)"
@@ -327,7 +311,6 @@
       "margen_bruto": 2278412.74,
       "devoluciones": 10,
       "rating_promedio": 4.04,
-      "precio_unidad": 18986.34,
       "tasa_devolucion_pct": 5.29,
       "margen_pct": 64.74,
       "clasificacion": "Oportunidad 💎 (Alto Margen)"
@@ -345,7 +328,6 @@
       "margen_bruto": 5155215.16,
       "devoluciones": 10,
       "rating_promedio": 4.15,
-      "precio_unidad": 53054.48,
       "tasa_devolucion_pct": 5.43,
       "margen_pct": 55.46,
       "clasificacion": "Rezagado 🟡 (Baja Rotación)"
@@ -363,7 +345,6 @@
       "margen_bruto": 2402560.06,
       "devoluciones": 15,
       "rating_promedio": 4.36,
-      "precio_unidad": 22553.54,
       "tasa_devolucion_pct": 8.47,
       "margen_pct": 63.12,
       "clasificacion": "Oportunidad 💎 (Alto Margen)"
@@ -381,7 +362,6 @@
       "margen_bruto": 11212859.04,
       "devoluciones": 9,
       "rating_promedio": 4.02,
-      "precio_unidad": 118934.36,
       "tasa_devolucion_pct": 5.03,
       "margen_pct": 52.99,
       "clasificacion": "Rezagado 🟡 (Baja Rotación)"
@@ -399,7 +379,6 @@
       "margen_bruto": 3881784.8,
       "devoluciones": 19,
       "rating_promedio": 4.09,
-      "precio_unidad": 47855.37,
       "tasa_devolucion_pct": 10.56,
       "margen_pct": 54.84,
       "clasificacion": "Rezagado 🟡 (Baja Rotación)"
@@ -417,7 +396,6 @@
       "margen_bruto": 4569386.23,
       "devoluciones": 22,
       "rating_promedio": 4.06,
-      "precio_unidad": 60867.51,
       "tasa_devolucion_pct": 12.43,
       "margen_pct": 51.4,
       "clasificacion": "Crítico (Alta Devolución) 🔴"
@@ -435,7 +413,6 @@
       "margen_bruto": 4491628.54,
       "devoluciones": 15,
       "rating_promedio": 4.23,
-      "precio_unidad": 56905.55,
       "tasa_devolucion_pct": 8.52,
       "margen_pct": 51.29,
       "clasificacion": "Rezagado 🟡 (Baja Rotación)"
@@ -446,7 +423,6 @@
       "canal_venta": "Instagram Shopping",
       "unidades": 343,
       "ingreso_neto": 14331714.33,
-      "margen_bruto": 7733476.84,
       "devoluciones": 29,
       "pedidos": 190,
       "tasa_devolucion_pct": 15.26,
@@ -456,7 +432,6 @@
       "canal_venta": "Local Córdoba",
       "unidades": 448,
       "ingreso_neto": 20428222.48,
-      "margen_bruto": 11019440.85,
       "devoluciones": 25,
       "pedidos": 252,
       "tasa_devolucion_pct": 9.92,
@@ -466,7 +441,6 @@
       "canal_venta": "Local Palermo",
       "unidades": 587,
       "ingreso_neto": 26648257.14,
-      "margen_bruto": 14211411.040000001,
       "devoluciones": 34,
       "pedidos": 340,
       "tasa_devolucion_pct": 10.0,
@@ -476,7 +450,6 @@
       "canal_venta": "Marketplace",
       "unidades": 957,
       "ingreso_neto": 41272198.75,
-      "margen_bruto": 22116338.74,
       "devoluciones": 70,
       "pedidos": 514,
       "tasa_devolucion_pct": 13.62,
@@ -486,7 +459,6 @@
       "canal_venta": "Tienda online",
       "unidades": 3167,
       "ingreso_neto": 137893164.97,
-      "margen_bruto": 73879633.03,
       "devoluciones": 226,
       "pedidos": 1770,
       "tasa_devolucion_pct": 12.77,
@@ -496,242 +468,78 @@
   "provincias": [
     {
       "provincia": "Buenos Aires",
-      "unidades": 2146,
-      "ingreso_neto": 95197636.85,
-      "pedidos": 1195
+      "unidades": 2177,
+      "ingreso_neto": 95604610.6
     },
     {
       "provincia": "Santa Fe",
-      "unidades": 708,
-      "ingreso_neto": 28074504.86,
-      "pedidos": 391
+      "unidades": 674,
+      "ingreso_neto": 29233710.33
     },
     {
       "provincia": "Córdoba",
-      "unidades": 537,
-      "ingreso_neto": 22825414.09,
-      "pedidos": 290
+      "unidades": 513,
+      "ingreso_neto": 20992443.07
     },
     {
       "provincia": "Mendoza",
-      "unidades": 345,
-      "ingreso_neto": 15889899.5,
-      "pedidos": 194
+      "unidades": 308,
+      "ingreso_neto": 14857604.43
     },
     {
       "provincia": "Tucumán",
-      "unidades": 292,
-      "ingreso_neto": 13912522.33,
-      "pedidos": 154
-    },
-    {
-      "provincia": "Salta",
-      "unidades": 214,
-      "ingreso_neto": 9312469.62,
-      "pedidos": 131
+      "unidades": 258,
+      "ingreso_neto": 13150099.42
     },
     {
       "provincia": "Entre Ríos",
-      "unidades": 198,
-      "ingreso_neto": 8808872.69,
-      "pedidos": 108
+      "unidades": 217,
+      "ingreso_neto": 9913658.78
     },
     {
-      "provincia": "Río Negro",
-      "unidades": 152,
-      "ingreso_neto": 7741496.18,
-      "pedidos": 84
+      "provincia": "Salta",
+      "unidades": 234,
+      "ingreso_neto": 9485230.23
     },
     {
       "provincia": "Neuquén",
-      "unidades": 184,
-      "ingreso_neto": 7373875.32,
-      "pedidos": 111
-    },
-    {
-      "provincia": "Chaco",
-      "unidades": 143,
-      "ingreso_neto": 6487243.13,
-      "pedidos": 82
-    },
-    {
-      "provincia": "Corrientes",
-      "unidades": 137,
-      "ingreso_neto": 6351741.72,
-      "pedidos": 72
-    },
-    {
-      "provincia": "San Juan",
-      "unidades": 135,
-      "ingreso_neto": 5834099.66,
-      "pedidos": 75
-    },
-    {
-      "provincia": "Chubut",
-      "unidades": 86,
-      "ingreso_neto": 4659340.99,
-      "pedidos": 49
+      "unidades": 213,
+      "ingreso_neto": 9285023.06
     },
     {
       "provincia": "Misiones",
-      "unidades": 113,
-      "ingreso_neto": 4617855.78,
-      "pedidos": 67
+      "unidades": 176,
+      "ingreso_neto": 7399078.04
+    },
+    {
+      "provincia": "San Juan",
+      "unidades": 151,
+      "ingreso_neto": 6827690.07
+    },
+    {
+      "provincia": "Río Negro",
+      "unidades": 128,
+      "ingreso_neto": 5753040.79
+    },
+    {
+      "provincia": "Corrientes",
+      "unidades": 134,
+      "ingreso_neto": 5650170.96
+    },
+    {
+      "provincia": "Chaco",
+      "unidades": 133,
+      "ingreso_neto": 4783073.75
     },
     {
       "provincia": "Jujuy",
       "unidades": 112,
-      "ingreso_neto": 3486584.95,
-      "pedidos": 63
+      "ingreso_neto": 4356823.59
+    },
+    {
+      "provincia": "Chubut",
+      "unidades": 74,
+      "ingreso_neto": 3281300.55
     }
-  ],
-  "campanas": [
-    {
-      "campana_fill": "Sin Campaña (Orgánico)",
-      "unidades": 3852,
-      "ingreso_neto": 174401278.37,
-      "descuentos_totales": 6399607.51,
-      "pedidos": 2141
-    },
-    {
-      "campana_fill": "Hot Sale",
-      "unidades": 221,
-      "ingreso_neto": 9498249.55,
-      "descuentos_totales": 1571901.97,
-      "pedidos": 127
-    },
-    {
-      "campana_fill": "CyberMonday",
-      "unidades": 229,
-      "ingreso_neto": 9201117.77,
-      "descuentos_totales": 1262206.6199999999,
-      "pedidos": 123
-    },
-    {
-      "campana_fill": "Lanzamiento verano",
-      "unidades": 210,
-      "ingreso_neto": 8795320.06,
-      "descuentos_totales": 1297627.92,
-      "pedidos": 115
-    },
-    {
-      "campana_fill": "Black Friday",
-      "unidades": 208,
-      "ingreso_neto": 8420963.58,
-      "descuentos_totales": 1318609.04,
-      "pedidos": 119
-    },
-    {
-      "campana_fill": "Día de la Madre",
-      "unidades": 192,
-      "ingreso_neto": 8028891.01,
-      "descuentos_totales": 1007231.8,
-      "pedidos": 109
-    },
-    {
-      "campana_fill": "Lanzamiento invierno",
-      "unidades": 220,
-      "ingreso_neto": 7782648.79,
-      "descuentos_totales": 1390417.25,
-      "pedidos": 120
-    },
-    {
-      "campana_fill": "Fin de temporada",
-      "unidades": 186,
-      "ingreso_neto": 7245329.39,
-      "descuentos_totales": 1115531.76,
-      "pedidos": 112
-    },
-    {
-      "campana_fill": "Navidad",
-      "unidades": 184,
-      "ingreso_neto": 7199759.15,
-      "descuentos_totales": 1139264.02,
-      "pedidos": 100
-    }
-  ],
-  "medios_pago": [
-    {
-      "medio_pago": "Tarjeta de crédito",
-      "pedidos": 1428,
-      "ingreso_neto": 112011210.35
-    },
-    {
-      "medio_pago": "Tarjeta de débito",
-      "pedidos": 623,
-      "ingreso_neto": 48157385.05
-    },
-    {
-      "medio_pago": "Mercado Pago",
-      "pedidos": 594,
-      "ingreso_neto": 46699955.23
-    },
-    {
-      "medio_pago": "Transferencia",
-      "pedidos": 287,
-      "ingreso_neto": 21898657.47
-    },
-    {
-      "medio_pago": "Efectivo",
-      "pedidos": 130,
-      "ingreso_neto": 11038632.61
-    }
-  ],
-  "cuotas": [
-    {
-      "cuotas": 1,
-      "pedidos": 2090,
-      "ingreso_neto": 164496932.18
-    },
-    {
-      "cuotas": 3,
-      "pedidos": 525,
-      "ingreso_neto": 40631343.05
-    },
-    {
-      "cuotas": 6,
-      "pedidos": 351,
-      "ingreso_neto": 29170801.66
-    },
-    {
-      "cuotas": 12,
-      "pedidos": 100,
-      "ingreso_neto": 6274480.78
-    }
-  ],
-  "demografia_edad": [
-    {
-      "rango_edad": "18-24",
-      "unidades": 1074,
-      "ingreso_neto": 45049058.05
-    },
-    {
-      "rango_edad": "25-34",
-      "unidades": 1761,
-      "ingreso_neto": 76211304.76
-    },
-    {
-      "rango_edad": "35-44",
-      "unidades": 1421,
-      "ingreso_neto": 64959024.29
-    },
-    {
-      "rango_edad": "45-54",
-      "unidades": 807,
-      "ingreso_neto": 35216709.69
-    },
-    {
-      "rango_edad": "55+",
-      "unidades": 439,
-      "ingreso_neto": 19137460.88
-    }
-  ],
-  "motivos_devolucion_global": {
-    "Talle incorrecto": 156,
-    "No era lo esperado": 86,
-    "Falla de producto": 52,
-    "Cambio de opinión": 44,
-    "Color diferente": 30,
-    "Entrega tardía": 16
-  }
+  ]
 }

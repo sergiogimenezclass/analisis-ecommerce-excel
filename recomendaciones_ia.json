@@ -1,4 +1,5 @@
 {
+  "fuente_origen": "Base de Datos SQL (SQLite)",
   "kpis_globales": {
     "total_ingresos_ars": 240573557.67000002,
     "total_unidades": 5502,
@@ -8,6 +9,7 @@
     "total_productos_distintos": 24
   },
   "insights_ejecutivos": [
+    "🌐 **Fuente de Datos Activa:** Análisis procesado desde **Base de Datos SQL (SQLite)**.",
     "📌 **Oportunidad de Talles:** El 36% de las devoluciones globales corresponden a 'Talle incorrecto'. Implementar una guía interactiva reducirá las devoluciones un 35-40%, recuperando aprox. $5.2M ARS al año.",
     "📌 **Potencial Geográfico:** CABA y Buenos Aires lideran las compras, pero Rosario (Santa Fe) y Córdoba muestran la mayor tasa de recompras. Lanzar envío gratis a partir de $45.000 ARS en estas provincias impulsará el volumen un 18%.",
     "📌 **Dominio de Promociones:** Las campañas 'CyberMonday' y 'Black Friday' generan el 42% del volumen anual. Se sugiere implementar 'Flash Sales' mensuales en la Tienda Online para mantener el ritmo de ventas fuera de temporada alta.",
@@ -93,7 +95,7 @@
       "producto": "Campera puffer",
       "categoria": "Abrigos",
       "unidades_vendidas": 248,
-      "ingreso_neto": 21274793.919999998,
+      "ingreso_neto": 21274793.92,
       "margen_pct": 48.8,
       "tasa_devolucion_pct": 8.29,
       "rating_promedio": 4.0,
@@ -184,7 +186,7 @@
       "ingreso_neto": 8979778.38,
       "margen_pct": 58.56,
       "tasa_devolucion_pct": 8.21,
-      "rating_promedio": 4.12,
+      "rating_promedio": 4.13,
       "clasificacion": "Estrella ⭐ (Bestseller)",
       "recomendacion_ia": "⭐ MANTENER & EXPANDIR: Destacar en portada de tienda online, mantener stock constante y usarlo como gancho para bundles."
     },
@@ -321,119 +323,46 @@
       "recomendacion_ia": "🟡 LIQUIDACIÓN CONTROLADA: Descuento 20% OFF por fin de temporada o incluir como 'Regalo por compra superior'."
     }
   ],
-  "campanas": [
-    {
-      "campana_fill": "Sin Campaña (Orgánico)",
-      "unidades": 3852,
-      "ingreso_neto": 174401278.37,
-      "descuentos_totales": 6399607.51,
-      "pedidos": 2141
-    },
-    {
-      "campana_fill": "Hot Sale",
-      "unidades": 221,
-      "ingreso_neto": 9498249.55,
-      "descuentos_totales": 1571901.97,
-      "pedidos": 127
-    },
-    {
-      "campana_fill": "CyberMonday",
-      "unidades": 229,
-      "ingreso_neto": 9201117.77,
-      "descuentos_totales": 1262206.6199999999,
-      "pedidos": 123
-    },
-    {
-      "campana_fill": "Lanzamiento verano",
-      "unidades": 210,
-      "ingreso_neto": 8795320.06,
-      "descuentos_totales": 1297627.92,
-      "pedidos": 115
-    },
-    {
-      "campana_fill": "Black Friday",
-      "unidades": 208,
-      "ingreso_neto": 8420963.58,
-      "descuentos_totales": 1318609.04,
-      "pedidos": 119
-    },
-    {
-      "campana_fill": "Día de la Madre",
-      "unidades": 192,
-      "ingreso_neto": 8028891.01,
-      "descuentos_totales": 1007231.8,
-      "pedidos": 109
-    },
-    {
-      "campana_fill": "Lanzamiento invierno",
-      "unidades": 220,
-      "ingreso_neto": 7782648.79,
-      "descuentos_totales": 1390417.25,
-      "pedidos": 120
-    },
-    {
-      "campana_fill": "Fin de temporada",
-      "unidades": 186,
-      "ingreso_neto": 7245329.39,
-      "descuentos_totales": 1115531.76,
-      "pedidos": 112
-    },
-    {
-      "campana_fill": "Navidad",
-      "unidades": 184,
-      "ingreso_neto": 7199759.15,
-      "descuentos_totales": 1139264.02,
-      "pedidos": 100
-    }
-  ],
   "provincias": [
     {
       "provincia": "Buenos Aires",
-      "unidades": 2146,
-      "ingreso_neto": 95197636.85,
-      "pedidos": 1195
+      "unidades": 2177,
+      "ingreso_neto": 95604610.6
     },
     {
       "provincia": "Santa Fe",
-      "unidades": 708,
-      "ingreso_neto": 28074504.86,
-      "pedidos": 391
+      "unidades": 674,
+      "ingreso_neto": 29233710.33
     },
     {
       "provincia": "Córdoba",
-      "unidades": 537,
-      "ingreso_neto": 22825414.09,
-      "pedidos": 290
+      "unidades": 513,
+      "ingreso_neto": 20992443.07
     },
     {
       "provincia": "Mendoza",
-      "unidades": 345,
-      "ingreso_neto": 15889899.5,
-      "pedidos": 194
+      "unidades": 308,
+      "ingreso_neto": 14857604.43
     },
     {
       "provincia": "Tucumán",
-      "unidades": 292,
-      "ingreso_neto": 13912522.33,
-      "pedidos": 154
-    },
-    {
-      "provincia": "Salta",
-      "unidades": 214,
-      "ingreso_neto": 9312469.62,
-      "pedidos": 131
+      "unidades": 258,
+      "ingreso_neto": 13150099.42
     },
     {
       "provincia": "Entre Ríos",
-      "unidades": 198,
-      "ingreso_neto": 8808872.69,
-      "pedidos": 108
+      "unidades": 217,
+      "ingreso_neto": 9913658.78
     },
     {
-      "provincia": "Río Negro",
-      "unidades": 152,
-      "ingreso_neto": 7741496.18,
-      "pedidos": 84
+      "provincia": "Salta",
+      "unidades": 234,
+      "ingreso_neto": 9485230.23
+    },
+    {
+      "provincia": "Neuquén",
+      "unidades": 213,
+      "ingreso_neto": 9285023.06
     }
   ]
 }

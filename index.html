@@ -23,6 +23,9 @@
         </div>
       </div>
       <div class="header-actions">
+        <div id="badge-fuente" class="badge-course" style="background: rgba(6, 182, 212, 0.15); border-color: rgba(6, 182, 212, 0.3); color: var(--accent-cyan);">
+          🗄️ Fuente: Base de Datos SQL (SQLite)
+        </div>
         <button class="btn-print" onclick="window.print()">📄 Exportar Informe Cliente</button>
         <div class="badge-course">
           <span>✨</span> Curso de Programación con IA
@@ -145,31 +148,32 @@
             <div class="chat-avatar">🤖</div>
             <div>
               <strong style="color: #fff; font-size: 1rem;">Consultor Virtual de Inteligencia Comercial</strong>
-              <div style="font-size: 0.8rem; color: #94a3b8;">Preguntale cualquier duda sobre las 5.000 ventas del negocio</div>
+              <div style="font-size: 0.8rem; color: #94a3b8;">Preguntale cualquier duda sobre SQL o las 5.000 ventas del negocio</div>
             </div>
           </div>
 
           <div id="chat-messages" class="chat-messages">
             <div class="chat-msg bot">
               ¡Hola! Soy tu <strong>Consultor Virtual de IA</strong> para la tienda de ropa. 👕<br><br>
-              Analicé el dataset completo de 5.000 ventas. Podés hacerme preguntas como:
+              Analicé el dataset completo de 5.000 ventas (disponible en <strong>Excel/CSV</strong> y en <strong>Base de Datos SQL Relacional</strong>).<br><br>
+              Podés hacerme preguntas como:
+              <br>• <em>"¿Cómo funciona la Base de Datos SQL?"</em>
               <br>• <em>"¿Qué provincia es la más rentable?"</em>
               <br>• <em>"¿Por qué se devuelven los productos?"</em>
               <br>• <em>"¿Qué canal de venta conviene potenciar?"</em>
-              <br>• <em>"¿Cuáles son los productos críticos?"</em>
             </div>
           </div>
 
           <div class="chat-suggestions">
+            <button class="chip-btn">🗄️ ¿Cómo se conecta con SQL?</button>
             <button class="chip-btn">📍 ¿Qué provincia compra más?</button>
             <button class="chip-btn">🚨 ¿Cuáles son los productos críticos?</button>
             <button class="chip-btn">🏪 ¿Qué canal es más rentable?</button>
             <button class="chip-btn">🔄 Motivos de devolución</button>
-            <button class="chip-btn">📢 Efecto de promociones</button>
           </div>
 
           <div class="chat-input-bar">
-            <input type="text" id="chat-input" placeholder="Escribí tu pregunta sobre el negocio aquí...">
+            <input type="text" id="chat-input" placeholder="Escribí tu pregunta sobre SQL o el negocio aquí...">
             <button id="send-chat-btn">Enviar 🚀</button>
           </div>
         </div>

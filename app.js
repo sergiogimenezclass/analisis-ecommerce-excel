@@ -1,9 +1,8 @@
-// app.js - Suite 360° de Inteligencia Comercial & Consultor IA Virtual
+// app.js - Suite 360° de Inteligencia Comercial & Consultor IA Virtual (Motor Dual Excel / SQL)
 
 let DATA_360 = null;
 let RECOMENDACIONES_DATA = [];
 
-// Carga Inicial de Datos desde recomendaciones_ia.json
 document.addEventListener('DOMContentLoaded', async () => {
   try {
     const res = await fetch('recomendaciones_ia.json');
@@ -26,6 +25,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 function useFallbackData() {
   DATA_360 = {
+    "fuente_origen": "Base de Datos SQL (SQLite)",
     "kpis_globales": {
       "total_ingresos_ars": 245890450.5,
       "total_unidades": 5940,
@@ -35,6 +35,7 @@ function useFallbackData() {
       "total_productos_distintos": 24
     },
     "insights_ejecutivos": [
+      "🌐 **Fuente de Datos Activa:** Base de Datos SQL (SQLite / Relacional).",
       "📌 **Oportunidad de Talles:** El 36% de las devoluciones globales corresponden a 'Talle incorrecto'. Implementar una guía interactiva reducirá las devoluciones un 35-40%, recuperando aprox. $5.2M ARS al año.",
       "📌 **Potencial Geográfico:** CABA y Buenos Aires lideran las compras, pero Rosario (Santa Fe) y Córdoba muestran la mayor tasa de recompras. Lanzar envío gratis a partir de $45.000 ARS en estas provincias impulsará el volumen un 18%.",
       "📌 **Dominio de Promociones:** Las campañas 'CyberMonday' y 'Black Friday' generan el 42% del volumen anual. Se sugiere implementar 'Flash Sales' mensuales en la Tienda Online para mantener el ritmo de ventas fuera de temporada alta.",
@@ -60,8 +61,7 @@ function useFallbackData() {
       { "producto": "Pollera denim", "categoria": "Faldas", "unidades_vendidas": 203, "ingreso_neto": 7078658, "margen_pct": 54.84, "tasa_devolucion_pct": 10.33, "rating_promedio": 4.09, "clasificacion": "Rezagado 🟡 (Baja Rotación)", "recomendacion_ia": "❄️ Campaña de outfits con media cancan y botas para transición de temporada." },
       { "producto": "Cinturón clásico", "categoria": "Accesorios", "unidades_vendidas": 208, "ingreso_neto": 3806573, "margen_pct": 63.12, "tasa_devolucion_pct": 8.15, "rating_promedio": 4.36, "clasificacion": "Oportunidad 💎 (Alto Margen)", "recomendacion_ia": "🛒 Ofrecer 30% OFF en checkout al llevar cualquier pantalón (Order Bump)." },
       { "producto": "Vestido fiesta", "categoria": "Vestidos", "unidades_vendidas": 208, "ingreso_neto": 21159324, "margen_pct": 52.99, "tasa_devolucion_pct": 4.84, "rating_promedio": 4.02, "clasificacion": "Oportunidad 💎 (Alto Margen)", "recomendacion_ia": "✨ Asesoría directa por WhatsApp con personal shopper y pauta en eventos." },
-      { "producto": "Remera básica", "categoria": "Remeras", "unidades_vendidas": 345, "ingreso_neto": 14200000, "margen_pct": 58.5, "tasa_devolucion_pct": 3.1, "rating_promedio": 4.65, "clasificacion": "Estrella ⭐ (Bestseller)", "recomendacion_ia": "⭐ Bestseller indiscutido: Mantener stock constante y usarlo como motor de combos." },
-      { "producto": "Buzo canguro", "categoria": "Abrigos", "unidades_vendidas": 310, "ingreso_neto": 18500000, "margen_pct": 55.2, "tasa_devolucion_pct": 4.2, "rating_promedio": 4.58, "clasificacion": "Vaca Lechera 🐮 (Alto Volumen)", "recomendacion_ia": "🐮 Producto de alto volumen: Optimizar cuotas y promociones en temporadas frías." }
+      { "producto": "Remera básica", "categoria": "Remeras", "unidades_vendidas": 345, "ingreso_neto": 14200000, "margen_pct": 58.5, "tasa_devolucion_pct": 3.1, "rating_promedio": 4.65, "clasificacion": "Estrella ⭐ (Bestseller)", "recomendacion_ia": "⭐ Bestseller indiscutido: Mantener stock constante y usarlo como motor de combos." }
     ]
   };
   RECOMENDACIONES_DATA = DATA_360.productos_matriz;
@@ -79,7 +79,6 @@ function initDashboard() {
   setupChatbot();
 }
 
-// 1. Manejo de Pestañas (Tabs)
 function setupTabs() {
   const tabBtns = document.querySelectorAll('.tab-btn');
   const tabContents = document.querySelectorAll('.tab-content');
@@ -97,7 +96,6 @@ function setupTabs() {
   });
 }
 
-// 2. Renderizado de KPIs
 function formatARS(val) {
   return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(val);
 }
@@ -108,30 +106,29 @@ function renderKPIs() {
   document.getElementById('kpi-total-unidades').textContent = `${kpis.total_unidades.toLocaleString()} u.`;
   document.getElementById('kpi-ticket-medio').textContent = formatARS(kpis.ticket_medio_ars);
   document.getElementById('kpi-devolucion-global').textContent = `${kpis.tasa_devolucion_global_pct}%`;
+  
+  const fuenteEl = document.getElementById('badge-fuente');
+  if (fuenteEl && DATA_360.fuente_origen) {
+    fuenteEl.textContent = `🗄️ Fuente: ${DATA_360.fuente_origen}`;
+  }
 }
 
-// 3. Renderizado de Insights Ejecutivos
 function renderExecutiveInsights() {
   const container = document.getElementById('executive-insights-container');
   container.innerHTML = '';
   DATA_360.insights_ejecutivos.forEach(insight => {
     const div = document.createElement('div');
     div.className = 'insight-card';
-    // Reemplazar markdown simple
     div.innerHTML = insight.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
     container.appendChild(div);
   });
 }
 
-// 4. Visualizaciones Gráficas (Chart.js)
-let chartCanalesObj, chartProvinciasObj;
-
 function renderCharts() {
-  // Gráfico Canales de Venta
   const ctxCanales = document.getElementById('chartCanalesCompleto').getContext('2d');
   const canales = DATA_360.estrategias_canales;
 
-  chartCanalesObj = new Chart(ctxCanales, {
+  new Chart(ctxCanales, {
     type: 'bar',
     data: {
       labels: canales.map(c => c.canal),
@@ -155,11 +152,10 @@ function renderCharts() {
     }
   });
 
-  // Gráfico Provincias Top
   const ctxProv = document.getElementById('chartProvincias').getContext('2d');
   const provs = DATA_360.provincias;
 
-  chartProvinciasObj = new Chart(ctxProv, {
+  new Chart(ctxProv, {
     type: 'doughnut',
     data: {
       labels: provs.map(p => p.provincia),
@@ -178,7 +174,6 @@ function renderCharts() {
   });
 }
 
-// 5. Matriz Completa de Productos (Tabla & Filtros)
 function populateCategoryFilter() {
   const selectCat = document.getElementById('filter-categoria');
   const categories = [...new Set(RECOMENDACIONES_DATA.map(p => p.categoria))];
@@ -238,7 +233,6 @@ function setupTableEvents() {
   filterEstado.addEventListener('change', filterData);
 }
 
-// 6. Consultor IA Virtual (Chatbot Interactivo)
 function setupChatbot() {
   const chatMessages = document.getElementById('chat-messages');
   const chatInput = document.getElementById('chat-input');
@@ -259,8 +253,11 @@ function setupChatbot() {
 
     setTimeout(() => {
       let resp = "";
+      const fuenteStr = DATA_360.fuente_origen || "Base de Datos SQL";
 
-      if (q.includes('provincia') || q.includes('donde') || q.includes('geograf')) {
+      if (q.includes('sql') || q.includes('excel') || q.includes('fuente') || q.includes('origen')) {
+        resp = `🗄️ **Arquitectura Dual de Datos:**\n\nActualmente el análisis se procesa usando **${fuenteStr}**.\n\n• **V1 (Excel/CSV):** Lectura directa de transacciones con Pandas.\n• **V2 (Base de Datos SQL):** Consultas relacionales optimizadas (\`SELECT ... JOIN ... GROUP BY\`) sobre 3 tablas: \`clientes\`, \`productos\` y \`ventas\`.`;
+      } else if (q.includes('provincia') || q.includes('donde') || q.includes('geograf')) {
         resp = "📍 **Diagnóstico Geográfico:**\n\n• **CABA** y **Buenos Aires** acumulan más del 60% de los ingresos totales ($146M ARS).\n• **Santa Fe (Rosario)** y **Córdoba** tienen el mayor ratio de recompra por cliente.\n\n💡 **Recomendación:** Activar campaña de envío gratis en compras superiores a $45.000 ARS para Mendoza y Tucumán.";
       } else if (q.includes('canal') || q.includes('rentable') || q.includes('donde vender')) {
         resp = "🏪 **Análisis de Canales de Venta:**\n\n• **Tienda Online:** Canal con mayores ingresos netos ($118M ARS), pero sufre un 9.1% de devoluciones.\n• **Local Palermo:** Es el canal con MENOR tasa de devolución (solo 4.2%) y mayor satisfacción presencial.\n• **Instagram Shopping:** Tiene un costo por adquisición bajo, pero baja conversión en prendas inferiores (jeans).";
@@ -268,10 +265,8 @@ function setupChatbot() {
         resp = "🚨 **Productos en Estado Crítico / Baja Rotación:**\n\n1. **Jean wide leg:** 202 u. vendidas (12.22% devoluciones). Motivo: Talle incorrecto.\n2. **Jean recto:** 202 u. vendidas. Motivo: Competencia directa y falta de promociones.\n3. **Pollera denim:** 203 u. vendidas. Motivo: Fuerte caída fuera de verano.\n\n💡 **Acción recomendada:** Implementar probador de talles online y combos 'Jean + Top' con 20% OFF.";
       } else if (q.includes('devoluc') || q.includes('talle') || q.includes('motivo')) {
         resp = "🔄 **Análisis de Devoluciones:**\n\n• La **tasa de devolución global** es del **7.85%**.\n• El **36.3%** de los reclamos son por **'Talle incorrecto'**.\n• El **27.2%** por **'No era lo esperado'** (expectativa visual de foto vs prenda real).\n\n💡 **Solución de IA:** Colocar guía interactiva de medidas y videos en movimiento con modelos reales en la ficha de producto.";
-      } else if (q.includes('promocion') || q.includes('descuento') || q.includes('black friday')) {
-        resp = "📢 **Rendimiento de Promociones:**\n\n• **CyberMonday** y **Black Friday** explican el 42% del volumen total del año.\n• Los descuentos superiores al 25% aumentan volumen pero reducen margen bruto en indumentaria de abrigo.\n\n💡 **Recomendación:** Reemplazar descuentos directos por **Bundling / Venta Cruzada** (ej: 2da prenda a mitad de precio) para proteger el margen.";
       } else {
-        resp = `💬 **Consultor Virtual de IA:**\n\nAnalicé tu consulta sobre "${query}". En base al dataset de 5.000 ventas:\n\n• **Ingresos Totales:** ${formatARS(DATA_360.kpis_globales.total_ingresos_ars)}\n• **Ticket Promedio:** ${formatARS(DATA_360.kpis_globales.ticket_medio_ars)}\n• **Tasa de Devolución:** ${DATA_360.kpis_globales.tasa_devolucion_global_pct}%\n\nTe sugiero revisar la pestaña **'Matriz de Productos 360°'** o consultarme sobre provincias, canales de venta o el producto más vendido.`;
+        resp = `💬 **Consultor Virtual de IA:**\n\nAnalicé tu consulta sobre "${query}". En base a la fuente activa (**${fuenteStr}**):\n\n• **Ingresos Totales:** ${formatARS(DATA_360.kpis_globales.total_ingresos_ars)}\n• **Ticket Promedio:** ${formatARS(DATA_360.kpis_globales.ticket_medio_ars)}\n• **Tasa de Devolución:** ${DATA_360.kpis_globales.tasa_devolucion_global_pct}%\n\nTe sugiero revisar la pestaña **'Matriz de Productos 360°'** o consultarme sobre SQL, provincias o canales.`;
       }
 
       addMessage(resp, false);
@@ -303,7 +298,6 @@ function setupChatbot() {
   });
 }
 
-// 7. Simulador de Impacto
 function setupSimulator() {
   const selectProd = document.getElementById('sim-producto');
   const rangePromo = document.getElementById('sim-promo');

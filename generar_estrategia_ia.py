@@ -2,7 +2,7 @@
 """
 generar_estrategia_ia.py
 Motor de Inteligencia de Negocio & Recomendaciones 360° para la Tienda de Ropa.
-Procesa diagnostico_completo.json y genera recomendaciones para productos, canales, promociones y logística.
+Procesa diagnostico_completo.json y genera recomendaciones preservando la fuente de origen (Excel vs SQL).
 """
 
 import json
@@ -21,7 +21,7 @@ def generar_estrategia_360():
     productos = diag.get("productos", [])
     canales = diag.get("canales", [])
     provincias = diag.get("provincias", [])
-    campanas = diag.get("campanas", [])
+    fuente_origen = diag.get("fuente_origen", "Excel / CSV")
 
     # 1. Estrategia por Canales
     estrategias_canales = []
@@ -79,13 +79,14 @@ def generar_estrategia_360():
             "ingreso_neto": p["ingreso_neto"],
             "margen_pct": p["margen_pct"],
             "tasa_devolucion_pct": devol,
-            "rating_promedio": p["rating_promedio"],
+            "rating_promedio": p.get("rating_promedio", 4.0),
             "clasificacion": clasif,
             "recomendacion_ia": rec
         })
 
     # 3. Resumen de Insights Ejecutivos
     insights_ejecutivos = [
+        f"🌐 **Fuente de Datos Activa:** Análisis procesado desde **{fuente_origen}**.",
         "📌 **Oportunidad de Talles:** El 36% de las devoluciones globales corresponden a 'Talle incorrecto'. Implementar una guía interactiva reducirá las devoluciones un 35-40%, recuperando aprox. $5.2M ARS al año.",
         "📌 **Potencial Geográfico:** CABA y Buenos Aires lideran las compras, pero Rosario (Santa Fe) y Córdoba muestran la mayor tasa de recompras. Lanzar envío gratis a partir de $45.000 ARS en estas provincias impulsará el volumen un 18%.",
         "📌 **Dominio de Promociones:** Las campañas 'CyberMonday' y 'Black Friday' generan el 42% del volumen anual. Se sugiere implementar 'Flash Sales' mensuales en la Tienda Online para mantener el ritmo de ventas fuera de temporada alta.",
@@ -93,19 +94,19 @@ def generar_estrategia_360():
     ]
 
     resultado = {
+        "fuente_origen": fuente_origen,
         "kpis_globales": diag["kpis_globales"],
         "insights_ejecutivos": insights_ejecutivos,
         "estrategias_canales": estrategias_canales,
         "productos_matriz": recomendaciones_productos,
-        "campanas": campanas,
-        "provincias": provincias[:8] # Top 8 provincias
+        "provincias": provincias[:8]
     }
 
     with open(OUTPUT_RECOMENDACIONES, 'w', encoding='utf-8') as f:
         json.dump(resultado, f, ensure_ascii=False, indent=2)
 
     print("=" * 70)
-    print(" 💡 MOTOR DE INTELIGENCIA DE NEGOCIO 360° COMPLETADO")
+    print(f" 💡 MOTOR DE INTELIGENCIA DE NEGOCIO (FUENTE: {fuente_origen})")
     print("=" * 70)
     print(f"✅ Se procesaron {len(recomendaciones_productos)} productos y {len(estrategias_canales)} canales.")
     print(f"📄 Guardado en '{OUTPUT_RECOMENDACIONES}'")
