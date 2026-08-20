@@ -29,15 +29,36 @@ El archivo cuenta con las siguientes dimensiones principales:
 
 ---
 
+## 🔍 Resultados del Análisis EDA (Fase 1)
+
+Al ejecutar el script de análisis ([analisis_ventas.py](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/analisis_ventas.py)), se procesaron las 5.000 transacciones y se identificó el **Top 5 de productos menos vendidos**:
+
+| Producto | Unidades Vendidas | Ingreso Neto (ARS) | Tasa de Devolución | Rating Promedio |
+| :--- | :---: | :---: | :---: | :---: |
+| **Jean wide leg** 🔻 | **202** | **$8.890.475,17** | **12.22%** | **4.06 / 5** |
+| **Jean recto** | 202 | $8.757.889,72 | 8.38% | 4.23 / 5 |
+| **Pollera denim** | 203 | $7.078.658,14 | 10.33% | 4.09 / 5 |
+| **Cinturón clásico** | 208 | $3.806.573,65 | 8.15% | 4.36 / 5 |
+| **Vestido fiesta** | 208 | $21.159.324,74 | 4.84% | 4.02 / 5 |
+
+### 📌 Diagnóstico del Producto Más Crítico: `Jean wide leg`
+1. **Baja Rotación:** Con apenas 202 unidades vendidas, es el producto con menor volumen.
+2. **Alta Tasa de Devolución (12.22%):** Supera significativamente el promedio general. Principales motivos:
+   * **Talle incorrecto (36.3%)**
+   * **No era lo esperado (27.2%)**
+3. **Distribución por Canales:** La gran mayoría de ventas ocurre en la *Tienda Online* (109 u.), mientras que en *Instagram Shopping* (18 u.) y *Local Córdoba* (19 u.) casi no tiene salida.
+
+---
+
 ## 🚀 Hoja de Ruta (Roadmap)
 
 - [x] **Fase 0: Configuración Inicial**
   - Inicialización del repositorio Git.
   - Documentación inicial del proyecto y estructura de datos (`README.md`).
-- [ ] **Fase 1: Análisis Exploratorio de Datos (EDA)**
-  - Script en Python (`pandas`) para limpieza y filtrado de transacciones válidas.
-  - Métricas agregadas: unidades vendidas, ingresos netos, margen bruto y tasa de devolución.
-  - Identificación del Top 5 de productos menos vendidos e ineficientes.
+- [x] **Fase 1: Análisis Exploratorio de Datos (EDA)**
+  - Script en Python ([analisis_ventas.py](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/analisis_ventas.py)) para limpieza y filtrado de transacciones.
+  - Métricas agregadas generadas en [resumen_productos.csv](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/resumen_productos.csv).
+  - Identificación del Top 5 de productos menos vendidos y exportación de [diagnostico_estrategico.json](file:///home/sergio/Documents/src/programador%20con%20IA/analisis-ecommerce-excel/diagnostico_estrategico.json).
 - [ ] **Fase 2: Motor de Recomendación Estratégica con IA**
   - Matriz de diagnóstico (Precio vs. Calidad vs. Devoluciones vs. Canal).
   - Generación de estrategias de venta cruzada (Bundling), promociones focalizadas y ajuste de ficha de producto.

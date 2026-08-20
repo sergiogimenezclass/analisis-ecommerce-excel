@@ -1,0 +1,61 @@
+{
+  "producto_critico": "Jean wide leg",
+  "unidades_vendidas": 202,
+  "ingreso_neto_ars": 8890475.17,
+  "margen_bruto_ars": 4569386.23,
+  "tasa_devolucion_pct": 12.22,
+  "rating_promedio": 4.06,
+  "ventas_por_canal": {
+    "Instagram Shopping": 18,
+    "Local Córdoba": 19,
+    "Local Palermo": 23,
+    "Marketplace": 33,
+    "Tienda online": 109
+  },
+  "ventas_por_temporada": {
+    "Otoño-Invierno 2024": 56,
+    "Otoño-Invierno 2025": 46,
+    "Primavera-Verano 2024": 43,
+    "Primavera-Verano 2025": 57
+  },
+  "motivos_devolucion": {
+    "Talle incorrecto": 8,
+    "No era lo esperado": 6,
+    "Cambio de opinión": 3,
+    "Color diferente": 2,
+    "Falla de producto": 2,
+    "Entrega tardía": 1
+  },
+  "ranking_menos_vendidos": [
+    {
+      "producto": "Jean wide leg",
+      "unidades_vendidas": 202,
+      "ingreso_neto_total": 8890475.17,
+      "tasa_devolucion_pct": 12.22
+    },
+    {
+      "producto": "Jean recto",
+      "unidades_vendidas": 202,
+      "ingreso_neto_total": 8757889.72,
+      "tasa_devolucion_pct": 8.38
+    },
+    {
+      "producto": "Pollera denim",
+      "unidades_vendidas": 203,
+      "ingreso_neto_total": 7078658.14,
+      "tasa_devolucion_pct": 10.33
+    },
+    {
+      "producto": "Cinturón clásico",
+      "unidades_vendidas": 208,
+      "ingreso_neto_total": 3806573.65,
+      "tasa_devolucion_pct": 8.15
+    },
+    {
+      "producto": "Vestido fiesta",
+      "unidades_vendidas": 208,
+      "ingreso_neto_total": 21159324.74,
+      "tasa_devolucion_pct": 4.84
+    }
+  ]
+}
