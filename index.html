@@ -3,191 +3,223 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Estratégico de Ventas E-commerce | Tienda de Ropa</title>
-  <meta name="description" content="Dashboard interactivo de análisis de ventas e inteligencia de productos menos vendidos para tienda de indumentaria en Argentina.">
+  <title>Suite 360° de Inteligencia Comercial & Consultoría IA | E-commerce Ropa</title>
+  <meta name="description" content="Plataforma interactiva de consultoría estratégica e inteligencia comercial para e-commerce de ropa basada en 5.000 ventas de Argentina.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <!-- Chart.js para visualizaciones dinámicas -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
-    .btn-action {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      border: none;
-      color: white;
-      padding: 0.4rem 0.8rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .btn-action:hover {
-      box-shadow: 0 0 12px var(--primary-glow);
-      transform: scale(1.02);
-    }
-  </style>
 </head>
 <body>
   <div class="container">
     <!-- Header -->
     <header>
       <div class="brand">
-        <div class="brand-icon">🛍️</div>
+        <div class="brand-icon">💎</div>
         <div class="brand-title">
-          <h1>Análisis Estratégico de Ventas & Diagnóstico IA</h1>
-          <p>Optimizando rotación de inventario e ingresos para e-commerce de indumentaria</p>
+          <h1>Suite 360° de Inteligencia Comercial & Consultoría IA</h1>
+          <p>Diagnóstico estratégico e interactivo sobre 5.000 transacciones de ventas</p>
         </div>
       </div>
-      <div class="badge-course">
-        <span>✨</span> Curso de Programación con IA
+      <div class="header-actions">
+        <button class="btn-print" onclick="window.print()">📄 Exportar Informe Cliente</button>
+        <div class="badge-course">
+          <span>✨</span> Curso de Programación con IA
+        </div>
       </div>
     </header>
 
-    <!-- KPI Grid -->
-    <section class="kpi-grid">
-      <div class="card kpi-card critical">
-        <div class="kpi-label">Producto Menos Vendido (#1 Crítico)</div>
-        <div class="kpi-value" id="kpi-critico">Cargando...</div>
-        <div class="kpi-subtext">Menor volumen de rotación en inventario</div>
-      </div>
+    <!-- Nav Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="tab-overview">📊 Panorama General (360°)</button>
+      <button class="tab-btn" data-tab="tab-matrix">🛍️ Matriz Completa de Productos (24 SKUs)</button>
+      <button class="tab-btn" data-tab="tab-channels">📢 Canales & Geografía</button>
+      <button class="tab-btn" data-tab="tab-chatbot">🤖 Consultor Virtual IA (Chat Interactivo)</button>
+      <button class="tab-btn" data-tab="tab-simulator">⚡ Simulador de Estrategias</button>
+    </nav>
 
-      <div class="card kpi-card warning">
-        <div class="kpi-label">Unidades Vendidas del Crítico</div>
-        <div class="kpi-value" id="kpi-unidades">0 u.</div>
-        <div class="kpi-subtext">Frente a ~350u. de productos líderes</div>
-      </div>
+    <!-- TAB 1: PANORAMA GENERAL (360°) -->
+    <div id="tab-overview" class="tab-content active">
+      <!-- KPI Grid -->
+      <section class="kpi-grid">
+        <div class="card kpi-card success">
+          <div class="kpi-label">Ingresos Totales (ARS)</div>
+          <div class="kpi-value" id="kpi-total-ingresos">Cargando...</div>
+          <div class="kpi-subtext">5.000 registros procesados sin cancelados</div>
+        </div>
 
-      <div class="card kpi-card success">
-        <div class="kpi-label">Ingreso Neto Generado</div>
-        <div class="kpi-value" id="kpi-ingresos">$0 ARS</div>
-        <div class="kpi-subtext">Margen bruto proyectado: 51.4%</div>
-      </div>
+        <div class="card kpi-card purple">
+          <div class="kpi-label">Unidades Vendidas Totales</div>
+          <div class="kpi-value" id="kpi-total-unidades">0 u.</div>
+          <div class="kpi-subtext">24 categorías y productos analizados</div>
+        </div>
 
-      <div class="card kpi-card critical">
-        <div class="kpi-label">Tasa de Devolución del Crítico</div>
-        <div class="kpi-value" id="kpi-devolucion">0%</div>
-        <div class="kpi-subtext">Principal motivo: Talle incorrecto (36%)</div>
-      </div>
-    </section>
+        <div class="card kpi-card warning">
+          <div class="kpi-label">Ticket Medio por Pedido</div>
+          <div class="kpi-value" id="kpi-ticket-medio">$0 ARS</div>
+          <div class="kpi-subtext">Promedio general entre canales</div>
+        </div>
 
-    <!-- Main Dashboard Grid -->
-    <section class="dashboard-grid">
-      <!-- Left Column: Visual Analytics -->
-      <div class="card">
-        <h2 class="section-title">📊 Desglose de Desempeño del Producto Crítico (Jean wide leg)</h2>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-          <div>
-            <h4 style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.5rem; text-align: center;">Ventas por Canal de Venta</h4>
-            <div class="chart-container">
-              <canvas id="chartCanal"></canvas>
-            </div>
+        <div class="card kpi-card critical">
+          <div class="kpi-label">Tasa de Devolución Global</div>
+          <div class="kpi-value" id="kpi-devolucion-global">0%</div>
+          <div class="kpi-subtext">36.3% de causas por 'Talle incorrecto'</div>
+        </div>
+      </section>
+
+      <!-- Executive Insights Panel -->
+      <section class="card insights-panel">
+        <h2 class="section-title">🧠 Conclusiones Clave de Inteligencia Comercial para el Cliente</h2>
+        <div id="executive-insights-container">
+          <!-- Renderizado dinámico -->
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: MATRIZ COMPLETA DE PRODUCTOS (24 SKUs) -->
+    <div id="tab-matrix" class="tab-content">
+      <section class="card table-card">
+        <div class="table-controls">
+          <h2 class="section-title" style="margin-bottom: 0;">📋 Diagnóstico de Productos (24 SKUs)</h2>
+          <div class="filter-group">
+            <input type="text" id="matrix-search" class="search-input" placeholder="🔍 Buscar producto...">
+            <select id="filter-categoria" class="select-filter"></select>
+            <select id="filter-estado" class="select-filter">
+              <option value="TODOS">Todos los Estados (Semáforo)</option>
+              <option value="Crítico">🔴 Críticos (Alta Devolución)</option>
+              <option value="Estrella">⭐ Estrellas (Bestsellers)</option>
+              <option value="Vaca">🐮 Vacas Lecheras</option>
+              <option value="Oportunidad">💎 Oportunidad (Alto Margen)</option>
+              <option value="Rezagado">🟡 Rezagados (Baja Rotación)</option>
+            </select>
           </div>
-          <div>
-            <h4 style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.5rem; text-align: center;">Motivos de Devolución</h4>
-            <div class="chart-container">
-              <canvas id="chartDevueltos"></canvas>
-            </div>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Unidades</th>
+                <th>Ingreso Neto</th>
+                <th>Margen %</th>
+                <th>Devoluciones %</th>
+                <th>Semáforo IA</th>
+                <th>Plan de Acción Sugerido por IA</th>
+              </tr>
+            </thead>
+            <tbody id="table-body-matrix">
+              <!-- Renderizado dinámico -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: CANALES & GEOGRAFÍA -->
+    <div id="tab-channels" class="tab-content">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title">🏪 Ingreso Neto por Canal de Venta</h2>
+          <div class="chart-container">
+            <canvas id="chartCanalesCompleto"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">📍 Participación por Provincias Destacadas</h2>
+          <div class="chart-container">
+            <canvas id="chartProvincias"></canvas>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Right Column: AI Recommendations Hub -->
-      <div class="card ai-hub">
-        <div class="ai-badge">🤖 Motor de Recomendaciones IA</div>
-        <h2 class="section-title" style="margin-bottom: 0.8rem;">Plan de Acción Estratégico</h2>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
-          Hacé clic en cualquier producto de la tabla para ver su plan de acción personalizado.
+    <!-- TAB 4: CONSULTOR VIRTUAL IA (CHATBOT INTERACTIVO) -->
+    <div id="tab-chatbot" class="tab-content">
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <div class="chat-container">
+          <div class="chat-header">
+            <div class="chat-avatar">🤖</div>
+            <div>
+              <strong style="color: #fff; font-size: 1rem;">Consultor Virtual de Inteligencia Comercial</strong>
+              <div style="font-size: 0.8rem; color: #94a3b8;">Preguntale cualquier duda sobre las 5.000 ventas del negocio</div>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="chat-messages">
+            <div class="chat-msg bot">
+              ¡Hola! Soy tu <strong>Consultor Virtual de IA</strong> para la tienda de ropa. 👕<br><br>
+              Analicé el dataset completo de 5.000 ventas. Podés hacerme preguntas como:
+              <br>• <em>"¿Qué provincia es la más rentable?"</em>
+              <br>• <em>"¿Por qué se devuelven los productos?"</em>
+              <br>• <em>"¿Qué canal de venta conviene potenciar?"</em>
+              <br>• <em>"¿Cuáles son los productos críticos?"</em>
+            </div>
+          </div>
+
+          <div class="chat-suggestions">
+            <button class="chip-btn">📍 ¿Qué provincia compra más?</button>
+            <button class="chip-btn">🚨 ¿Cuáles son los productos críticos?</button>
+            <button class="chip-btn">🏪 ¿Qué canal es más rentable?</button>
+            <button class="chip-btn">🔄 Motivos de devolución</button>
+            <button class="chip-btn">📢 Efecto de promociones</button>
+          </div>
+
+          <div class="chat-input-bar">
+            <input type="text" id="chat-input" placeholder="Escribí tu pregunta sobre el negocio aquí...">
+            <button id="send-chat-btn">Enviar 🚀</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: SIMULADOR DE ESTRATEGIAS -->
+    <div id="tab-simulator" class="tab-content">
+      <section class="card simulator-card">
+        <h2 class="section-title">⚡ Simulador de Impacto Estratégico impulsado por IA</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Evaluá cómo las acciones propuestas (descuentos, combos y guía de talles) proyectan el incremento de ventas e ingresos de cualquier producto.
         </p>
 
-        <div id="ai-recommendation-list" class="ai-recommendation-list">
-          <div class="ai-item">
-            <div class="ai-item-title">📏 Ficha de Talles Interactiva</div>
-            <div class="ai-item-desc">Incorporar guía de tiro y contorno para reducir el 36% de devoluciones por calce.</div>
+        <div class="simulator-controls">
+          <div class="control-group">
+            <label for="sim-producto">Seleccionar Producto:</label>
+            <select id="sim-producto" class="select-filter"></select>
           </div>
-          <div class="ai-item">
-            <div class="ai-item-title">📸 Reels & TikTok de Calce Real</div>
-            <div class="ai-item-desc">Mostrar modelos con diferentes alturas y cuerpos usando Jean Wide Leg.</div>
+
+          <div class="control-group">
+            <label for="sim-promo">Descuento Promocional: <strong id="sim-promo-val">15%</strong></label>
+            <input type="range" id="sim-promo" min="0" max="40" value="15" step="5">
           </div>
-          <div class="ai-item">
-            <div class="ai-item-title">🎁 Bundle / Combo Trend</div>
-            <div class="ai-item-desc">Jean Wide Leg + Top Morley con 20% OFF en la segunda prenda.</div>
+
+          <div class="control-group" style="justify-content: flex-end;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" id="sim-bundle" checked> Activar Estrategia Combo Trend (+25% ventas)
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-top: 0.4rem;">
+              <input type="checkbox" id="sim-sizeguide" checked> Guía de Talles Interactiva (-40% devoluciones)
+            </label>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Table Section -->
-    <section class="card table-card">
-      <div class="table-header-controls">
-        <h2 class="section-title" style="margin-bottom: 0;">📋 Productos Menos Vendidos & Estado de Alerta</h2>
-        <input type="text" id="table-search" class="search-input" placeholder="🔍 Buscar producto o categoría...">
-      </div>
-
-      <div style="overflow-x: auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Producto</th>
-              <th>Categoría</th>
-              <th>Unidades</th>
-              <th>Ingresos Netos</th>
-              <th>Tasa Devolución</th>
-              <th>Margen %</th>
-              <th>Estado IA</th>
-              <th>Acción</th>
-            </tr>
-          </thead>
-          <tbody id="table-body">
-            <!-- Renderizado por JS -->
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Strategy Simulator Section -->
-    <section class="card simulator-card">
-      <h2 class="section-title">⚡ Simulador de Impacto Estratégico impulsado por IA</h2>
-      <p style="color: var(--text-muted); font-size: 0.9rem;">
-        Evaluá cómo las acciones propuestas (descuento, combos y guía de talles) proyectan el incremento de ventas e ingresos del producto rezagado.
-      </p>
-
-      <div class="simulator-controls">
-        <div class="control-group">
-          <label for="sim-producto">Seleccionar Producto:</label>
-          <select id="sim-producto"></select>
+        <div class="sim-output">
+          <div>
+            <div class="sim-metric-title">Ventas Proyectadas (Unidades)</div>
+            <div class="sim-metric-value" id="sim-projected-sales">0 u.</div>
+          </div>
+          <div>
+            <div class="sim-metric-title">Ingreso Neto Proyectado (ARS)</div>
+            <div class="sim-metric-value" id="sim-projected-revenue">$0 ARS</div>
+          </div>
         </div>
-
-        <div class="control-group">
-          <label for="sim-promo">Descuento Promocional: <strong id="sim-promo-val">15%</strong></label>
-          <input type="range" id="sim-promo" min="0" max="40" value="15" step="5">
-        </div>
-
-        <div class="control-group" style="justify-content: flex-end;">
-          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-            <input type="checkbox" id="sim-bundle" checked> Activar Estrategia Combo Trend (+25% ventas)
-          </label>
-          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-top: 0.4rem;">
-            <input type="checkbox" id="sim-sizeguide" checked> Guía de Talles Interactiva (-40% devoluciones)
-          </label>
-        </div>
-      </div>
-
-      <div class="sim-output">
-        <div>
-          <div class="sim-metric-title">Ventas Proyectadas (Unidades)</div>
-          <div class="sim-metric-value" id="sim-projected-sales">0 u.</div>
-        </div>
-        <div>
-          <div class="sim-metric-title">Ingreso Neto Proyectado (ARS)</div>
-          <div class="sim-metric-value" id="sim-projected-revenue">$0 ARS</div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <footer>
-      <p>Caso Práctico Pedagógico | Curso de Programación con Inteligencia Artificial</p>
+      <p>Suite 360° de Inteligencia Comercial & Consultoría IA | Curso de Programación con IA</p>
     </footer>
   </div>
 

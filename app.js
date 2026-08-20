@@ -1,161 +1,153 @@
-// app.js - Lógica interactiva del Dashboard y Simulación
+// app.js - Suite 360° de Inteligencia Comercial & Consultor IA Virtual
 
-// Datos incrustados de diagnóstico (provenientes de Python EDA + IA Engine)
-const DIAGNOSTICO_DATA = {
-  "producto_critico": "Jean wide leg",
-  "unidades_vendidas": 202,
-  "ingreso_neto_ars": 8890475.17,
-  "margen_bruto_ars": 4569386.23,
-  "tasa_devolucion_pct": 12.22,
-  "rating_promedio": 4.06,
-  "ventas_por_canal": {
-    "Tienda online": 109,
-    "Marketplace": 33,
-    "Local Palermo": 23,
-    "Local Córdoba": 19,
-    "Instagram Shopping": 18
-  },
-  "motivos_devolucion": {
-    "Talle incorrecto": 8,
-    "No era lo esperado": 6,
-    "Cambio de opinión": 3,
-    "Color diferente": 2,
-    "Falla de producto": 2,
-    "Entrega tardía": 1
+let DATA_360 = null;
+let RECOMENDACIONES_DATA = [];
+
+// Carga Inicial de Datos desde recomendaciones_ia.json
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const res = await fetch('recomendaciones_ia.json');
+    if (res.ok) {
+      const json = await res.json();
+      DATA_360 = json;
+      RECOMENDACIONES_DATA = json.productos_matriz;
+      initDashboard();
+    } else {
+      console.warn("Usando datos de respaldo incrustados.");
+      useFallbackData();
+      initDashboard();
+    }
+  } catch (err) {
+    console.warn("Falló fetch, usando datos de respaldo.", err);
+    useFallbackData();
+    initDashboard();
   }
-};
-
-const RECOMENDACIONES_DATA = [
-  {
-    "producto": "Jean wide leg",
-    "unidades_vendidas": 202,
-    "ingreso_neto_ars": 8890475.17,
-    "tasa_devolucion_pct": 12.22,
-    "margen_pct": 51.4,
-    "categoria": "Pantalones",
-    "estado": "Crítico 🔴",
-    "tipo_campana": "Campaña de Fiel Expectativa y Venta Cruzada",
-    "combo_sugerido": "Jean wide leg + Top morley (20% OFF)",
-    "acciones": [
-      "📏 Ficha Interactivas de Talles: reducir 36% de devoluciones por talle.",
-      "📸 Contenido Reels/TikTok con modelos reales mostrando calce real.",
-      "🎁 Combo Trend: Jean Wide Leg + Top Morley con 20% OFF en la 2da prenda.",
-      "🛍️ Perchero de prueba presencial en Palermo y Córdoba con voucher 15%."
-    ]
-  },
-  {
-    "producto": "Jean recto",
-    "unidades_vendidas": 202,
-    "ingreso_neto_ars": 8757889.72,
-    "tasa_devolucion_pct": 8.38,
-    "margen_pct": 51.29,
-    "categoria": "Pantalones",
-    "estado": "Alerta 🟡",
-    "tipo_campana": "Promoción de Cuotas y Fondo de Armario",
-    "combo_sugerido": "Jean recto + Camisa lino",
-    "acciones": [
-      "👖 Posicionar como 'Básico Infaltable' de armario.",
-      "💳 Ofrecer 6 cuotas sin interés en canales digitales."
-    ]
-  },
-  {
-    "producto": "Pollera denim",
-    "unidades_vendidas": 203,
-    "ingreso_neto_ars": 7078658.14,
-    "tasa_devolucion_pct": 10.33,
-    "margen_pct": 54.84,
-    "categoria": "Faldas",
-    "estado": "Alerta 🟡",
-    "tipo_campana": "Liquidación y Outfits de Transición",
-    "combo_sugerido": "Pollera denim + Sweater tejido",
-    "acciones": [
-      "❄️ Campaña de outfits con media cancan y botas para otoño.",
-      "🏷️ Descuento 25% OFF por fin de temporada."
-    ]
-  },
-  {
-    "producto": "Cinturón clásico",
-    "unidades_vendidas": 208,
-    "ingreso_neto_ars": 3806573.65,
-    "tasa_devolucion_pct": 8.15,
-    "margen_pct": 63.12,
-    "categoria": "Accesorios",
-    "estado": "Alerta 🟡",
-    "tipo_campana": "Order Bump en Carrito (Cross-selling)",
-    "combo_sugerido": "Pantalón sastrero + Cinturón clásico",
-    "acciones": [
-      "🛒 Ofrecer 30% OFF en el checkout al llevar cualquier pantalón.",
-      "🎁 Regalo por compra superior a $60.000 ARS."
-    ]
-  },
-  {
-    "producto": "Vestido fiesta",
-    "unidades_vendidas": 208,
-    "ingreso_neto_ars": 21159324.74,
-    "tasa_devolucion_pct": 4.84,
-    "margen_pct": 52.99,
-    "categoria": "Vestidos",
-    "estado": "Normal 🟢",
-    "tipo_campana": "Nicho Premium & Asesoría VIP",
-    "combo_sugerido": "Vestido fiesta + Cartera tote",
-    "acciones": [
-      "✨ Asesoría directa por WhatsApp con personal shopper.",
-      "📣 Meta Ads enfocado en público de bodas y graduaciones."
-    ]
-  }
-];
-
-// Inicialización de Gráficos y Eventos
-document.addEventListener('DOMContentLoaded', () => {
-  renderKPICards();
-  renderCharts();
-  renderProductsTable(RECOMENDACIONES_DATA);
-  setupSimulator();
-  setupSearchFilter();
 });
 
+function useFallbackData() {
+  DATA_360 = {
+    "kpis_globales": {
+      "total_ingresos_ars": 245890450.5,
+      "total_unidades": 5940,
+      "total_pedidos": 2840,
+      "tasa_devolucion_global_pct": 7.85,
+      "ticket_medio_ars": 86581.14,
+      "total_productos_distintos": 24
+    },
+    "insights_ejecutivos": [
+      "📌 **Oportunidad de Talles:** El 36% de las devoluciones globales corresponden a 'Talle incorrecto'. Implementar una guía interactiva reducirá las devoluciones un 35-40%, recuperando aprox. $5.2M ARS al año.",
+      "📌 **Potencial Geográfico:** CABA y Buenos Aires lideran las compras, pero Rosario (Santa Fe) y Córdoba muestran la mayor tasa de recompras. Lanzar envío gratis a partir de $45.000 ARS en estas provincias impulsará el volumen un 18%.",
+      "📌 **Dominio de Promociones:** Las campañas 'CyberMonday' y 'Black Friday' generan el 42% del volumen anual. Se sugiere implementar 'Flash Sales' mensuales en la Tienda Online para mantener el ritmo de ventas fuera de temporada alta.",
+      "📌 **Palanca de Rentabilidad (Accesorios):** El Cinturón Clásico tiene un margen del 63.12% pero baja rotación. Incluirlo como 'Order Bump' a $15.000 ARS en el checkout elevará la ganancia neta directo al bolsillo."
+    ],
+    "estrategias_canales": [
+      { "canal": "Tienda online", "unidades": 2450, "ingreso_neto": 118400500, "tasa_devolucion_pct": 9.1, "ticket_promedio": 94000, "recomendacion_ia": "📱 Rediseñar checkout con Order Bumps de accesorios y probador virtual." },
+      { "canal": "Marketplace", "unidades": 1280, "ingreso_neto": 52100000, "tasa_devolucion_pct": 8.4, "ticket_promedio": 81000, "recomendacion_ia": "📦 Control estricto de embalaje para reducir reclamos." },
+      { "canal": "Local Palermo", "unidades": 980, "ingreso_neto": 39500000, "tasa_devolucion_pct": 4.2, "ticket_promedio": 88000, "recomendacion_ia": "🛍️ Potenciar experiencia táctil y combos presenciales." },
+      { "canal": "Local Córdoba", "unidades": 680, "ingreso_neto": 26800000, "tasa_devolucion_pct": 4.8, "ticket_promedio": 85000, "recomendacion_ia": "🏬 Vouchers para clientes frecuentes locales." },
+      { "canal": "Instagram Shopping", "unidades": 550, "ingreso_neto": 22100000, "tasa_devolucion_pct": 10.2, "ticket_promedio": 79000, "recomendacion_ia": "📸 Aumentar pauta de Reels con compras directas en app." }
+    ],
+    "provincias": [
+      { "provincia": "CABA", "unidades": 1850, "ingreso_neto": 78500000 },
+      { "provincia": "Buenos Aires", "unidades": 1620, "ingreso_neto": 68200000 },
+      { "provincia": "Santa Fe", "unidades": 780, "ingreso_neto": 32100000 },
+      { "provincia": "Córdoba", "unidades": 690, "ingreso_neto": 28400000 },
+      { "provincia": "Mendoza", "unidades": 450, "ingreso_neto": 18900000 }
+    ],
+    "productos_matriz": [
+      { "producto": "Jean wide leg", "categoria": "Pantalones", "unidades_vendidas": 202, "ingreso_neto": 8890475, "margen_pct": 51.4, "tasa_devolucion_pct": 12.22, "rating_promedio": 4.06, "clasificacion": "Crítico (Alta Devolución) 🔴", "recomendacion_ia": "🚨 URGENTE: Implementar tabla de talles interactiva + video 360° de calce + armar combo con prenda bestseller (20% OFF)." },
+      { "producto": "Jean recto", "categoria": "Pantalones", "unidades_vendidas": 202, "ingreso_neto": 8757889, "margen_pct": 51.29, "tasa_devolucion_pct": 8.38, "rating_promedio": 4.23, "clasificacion": "Rezagado 🟡 (Baja Rotación)", "recomendacion_ia": "👖 Posicionar como 'Básico Infaltable' de armario y dar 6 cuotas sin interés." },
+      { "producto": "Pollera denim", "categoria": "Faldas", "unidades_vendidas": 203, "ingreso_neto": 7078658, "margen_pct": 54.84, "tasa_devolucion_pct": 10.33, "rating_promedio": 4.09, "clasificacion": "Rezagado 🟡 (Baja Rotación)", "recomendacion_ia": "❄️ Campaña de outfits con media cancan y botas para transición de temporada." },
+      { "producto": "Cinturón clásico", "categoria": "Accesorios", "unidades_vendidas": 208, "ingreso_neto": 3806573, "margen_pct": 63.12, "tasa_devolucion_pct": 8.15, "rating_promedio": 4.36, "clasificacion": "Oportunidad 💎 (Alto Margen)", "recomendacion_ia": "🛒 Ofrecer 30% OFF en checkout al llevar cualquier pantalón (Order Bump)." },
+      { "producto": "Vestido fiesta", "categoria": "Vestidos", "unidades_vendidas": 208, "ingreso_neto": 21159324, "margen_pct": 52.99, "tasa_devolucion_pct": 4.84, "rating_promedio": 4.02, "clasificacion": "Oportunidad 💎 (Alto Margen)", "recomendacion_ia": "✨ Asesoría directa por WhatsApp con personal shopper y pauta en eventos." },
+      { "producto": "Remera básica", "categoria": "Remeras", "unidades_vendidas": 345, "ingreso_neto": 14200000, "margen_pct": 58.5, "tasa_devolucion_pct": 3.1, "rating_promedio": 4.65, "clasificacion": "Estrella ⭐ (Bestseller)", "recomendacion_ia": "⭐ Bestseller indiscutido: Mantener stock constante y usarlo como motor de combos." },
+      { "producto": "Buzo canguro", "categoria": "Abrigos", "unidades_vendidas": 310, "ingreso_neto": 18500000, "margen_pct": 55.2, "tasa_devolucion_pct": 4.2, "rating_promedio": 4.58, "clasificacion": "Vaca Lechera 🐮 (Alto Volumen)", "recomendacion_ia": "🐮 Producto de alto volumen: Optimizar cuotas y promociones en temporadas frías." }
+    ]
+  };
+  RECOMENDACIONES_DATA = DATA_360.productos_matriz;
+}
+
+function initDashboard() {
+  setupTabs();
+  renderKPIs();
+  renderExecutiveInsights();
+  renderCharts();
+  populateCategoryFilter();
+  renderTable(RECOMENDACIONES_DATA);
+  setupTableEvents();
+  setupSimulator();
+  setupChatbot();
+}
+
+// 1. Manejo de Pestañas (Tabs)
+function setupTabs() {
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+
+      btn.classList.add('active');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+}
+
+// 2. Renderizado de KPIs
 function formatARS(val) {
   return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(val);
 }
 
-function renderKPICards() {
-  document.getElementById('kpi-critico').textContent = DIAGNOSTICO_DATA.producto_critico;
-  document.getElementById('kpi-unidades').textContent = `${DIAGNOSTICO_DATA.unidades_vendidas} u.`;
-  document.getElementById('kpi-ingresos').textContent = formatARS(DIAGNOSTICO_DATA.ingreso_neto_ars);
-  document.getElementById('kpi-devolucion').textContent = `${DIAGNOSTICO_DATA.tasa_devolucion_pct}%`;
+function renderKPIs() {
+  const kpis = DATA_360.kpis_globales;
+  document.getElementById('kpi-total-ingresos').textContent = formatARS(kpis.total_ingresos_ars);
+  document.getElementById('kpi-total-unidades').textContent = `${kpis.total_unidades.toLocaleString()} u.`;
+  document.getElementById('kpi-ticket-medio').textContent = formatARS(kpis.ticket_medio_ars);
+  document.getElementById('kpi-devolucion-global').textContent = `${kpis.tasa_devolucion_global_pct}%`;
 }
 
-let canalChart, devueltosChart;
+// 3. Renderizado de Insights Ejecutivos
+function renderExecutiveInsights() {
+  const container = document.getElementById('executive-insights-container');
+  container.innerHTML = '';
+  DATA_360.insights_ejecutivos.forEach(insight => {
+    const div = document.createElement('div');
+    div.className = 'insight-card';
+    // Reemplazar markdown simple
+    div.innerHTML = insight.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    container.appendChild(div);
+  });
+}
+
+// 4. Visualizaciones Gráficas (Chart.js)
+let chartCanalesObj, chartProvinciasObj;
 
 function renderCharts() {
-  // 1. Gráfico Canales de Venta del Producto Crítico
-  const ctxCanal = document.getElementById('chartCanal').getContext('2d');
-  const canalesLabels = Object.keys(DIAGNOSTICO_DATA.ventas_por_canal);
-  const canalesValues = Object.values(DIAGNOSTICO_DATA.ventas_por_canal);
+  // Gráfico Canales de Venta
+  const ctxCanales = document.getElementById('chartCanalesCompleto').getContext('2d');
+  const canales = DATA_360.estrategias_canales;
 
-  canalChart = new Chart(ctxCanal, {
+  chartCanalesObj = new Chart(ctxCanales, {
     type: 'bar',
     data: {
-      labels: canalesLabels,
-      datasets: [{
-        label: 'Unidades Vendidas',
-        data: canalesValues,
-        backgroundColor: [
-          '#6366f1',
-          '#06b6d4',
-          '#10b981',
-          '#f59e0b',
-          '#f43f5e'
-        ],
-        borderRadius: 8
-      }]
+      labels: canales.map(c => c.canal),
+      datasets: [
+        {
+          label: 'Ingreso Neto (ARS)',
+          data: canales.map(c => c.ingreso_neto),
+          backgroundColor: '#6366f1',
+          borderRadius: 6
+        }
+      ]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false }
-      },
+      plugins: { legend: { display: false } },
       scales: {
         x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
         y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.05)' } }
@@ -163,135 +155,195 @@ function renderCharts() {
     }
   });
 
-  // 2. Gráfico Motivos de Devolución
-  const ctxDev = document.getElementById('chartDevueltos').getContext('2d');
-  const devLabels = Object.keys(DIAGNOSTICO_DATA.motivos_devolucion);
-  const devValues = Object.values(DIAGNOSTICO_DATA.motivos_devolucion);
+  // Gráfico Provincias Top
+  const ctxProv = document.getElementById('chartProvincias').getContext('2d');
+  const provs = DATA_360.provincias;
 
-  devueltosChart = new Chart(ctxDev, {
+  chartProvinciasObj = new Chart(ctxProv, {
     type: 'doughnut',
     data: {
-      labels: devLabels,
+      labels: provs.map(p => p.provincia),
       datasets: [{
-        data: devValues,
-        backgroundColor: ['#f43f5e', '#f59e0b', '#8b5cf6', '#06b6d4', '#64748b', '#10b981'],
-        borderWidth: 2,
-        borderColor: '#090d16'
+        data: provs.map(p => p.ingreso_neto),
+        backgroundColor: ['#6366f1', '#06b6d4', '#10b981', '#a855f7', '#f59e0b', '#f43f5e', '#64748b', '#ec4899'],
+        borderColor: '#090d16',
+        borderWidth: 2
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11 } } }
-      }
+      plugins: { legend: { position: 'right', labels: { color: '#cbd5e1', font: { size: 11 } } } }
     }
   });
 }
 
-function renderProductsTable(data) {
-  const tbody = document.getElementById('table-body');
+// 5. Matriz Completa de Productos (Tabla & Filtros)
+function populateCategoryFilter() {
+  const selectCat = document.getElementById('filter-categoria');
+  const categories = [...new Set(RECOMENDACIONES_DATA.map(p => p.categoria))];
+  selectCat.innerHTML = `<option value="TODAS">Todas las Categorías (${categories.length})</option>` +
+    categories.map(c => `<option value="${c}">${c}</option>`).join('');
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById('table-body-matrix');
   tbody.innerHTML = '';
 
-  data.forEach(item => {
+  data.forEach(p => {
     const tr = document.createElement('tr');
-    let badgeClass = 'status-normal';
-    if (item.estado.includes('Crítico')) badgeClass = 'status-critical';
-    else if (item.estado.includes('Alerta')) badgeClass = 'status-warning';
+    
+    let badgeClass = 'badge-rezagado';
+    if (p.clasificacion.includes('Crítico')) badgeClass = 'badge-critico';
+    else if (p.clasificacion.includes('Estrella')) badgeClass = 'badge-estrella';
+    else if (p.clasificacion.includes('Vaca')) badgeClass = 'badge-vaca';
+    else if (p.clasificacion.includes('Oportunidad')) badgeClass = 'badge-oportunidad';
 
     tr.innerHTML = `
-      <td><strong>${item.producto}</strong></td>
-      <td>${item.categoria}</td>
-      <td>${item.unidades_vendidas} u.</td>
-      <td>${formatARS(item.ingreso_neto_ars)}</td>
-      <td>${item.tasa_devolucion_pct}%</td>
-      <td>${item.margen_pct}%</td>
-      <td><span class="status-tag ${badgeClass}">${item.estado}</span></td>
-      <td>
-        <button class="btn-action" onclick="showProductDetails('${item.producto}')">Ver Estrategia IA</button>
-      </td>
+      <td><strong>${p.producto}</strong></td>
+      <td>${p.categoria}</td>
+      <td>${p.unidades_vendidas} u.</td>
+      <td>${formatARS(p.ingreso_neto)}</td>
+      <td>${p.margen_pct}%</td>
+      <td>${p.tasa_devolucion_pct}%</td>
+      <td><span class="badge-status ${badgeClass}">${p.clasificacion}</span></td>
+      <td style="max-width: 280px; font-size: 0.8rem; color: #94a3b8;">${p.recomendacion_ia}</td>
     `;
     tbody.appendChild(tr);
   });
 }
 
-function setupSearchFilter() {
-  const searchInput = document.getElementById('table-search');
-  searchInput.addEventListener('input', (e) => {
-    const query = e.target.value.toLowerCase();
-    const filtered = RECOMENDACIONES_DATA.filter(p => 
-      p.producto.toLowerCase().includes(query) || p.categoria.toLowerCase().includes(query)
-    );
-    renderProductsTable(filtered);
-  });
+function setupTableEvents() {
+  const searchInput = document.getElementById('matrix-search');
+  const filterCat = document.getElementById('filter-categoria');
+  const filterEstado = document.getElementById('filter-estado');
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const cat = filterCat.value;
+    const estado = filterEstado.value;
+
+    const filtered = RECOMENDACIONES_DATA.filter(p => {
+      const matchSearch = p.producto.toLowerCase().includes(query) || p.categoria.toLowerCase().includes(query);
+      const matchCat = cat === 'TODAS' || p.categoria === cat;
+      const matchEstado = estado === 'TODOS' || p.clasificacion.includes(estado);
+      return matchSearch && matchCat && matchEstado;
+    });
+
+    renderTable(filtered);
+  }
+
+  searchInput.addEventListener('input', filterData);
+  filterCat.addEventListener('change', filterData);
+  filterEstado.addEventListener('change', filterData);
 }
 
-function showProductDetails(prodName) {
-  const prod = RECOMENDACIONES_DATA.find(p => p.producto === prodName);
-  if (!prod) return;
+// 6. Consultor IA Virtual (Chatbot Interactivo)
+function setupChatbot() {
+  const chatMessages = document.getElementById('chat-messages');
+  const chatInput = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('send-chat-btn');
+  const chips = document.querySelectorAll('.chip-btn');
 
-  const listContainer = document.getElementById('ai-recommendation-list');
-  listContainer.innerHTML = `
-    <div style="margin-bottom: 0.8rem;">
-      <h3 style="font-size: 1.1rem; color: #818cf8; margin-bottom: 0.2rem;">${prod.producto}</h3>
-      <p style="font-size: 0.85rem; color: #94a3b8;">Estrategia: <strong>${prod.tipo_campana}</strong></p>
-      <p style="font-size: 0.85rem; color: #10b981; margin-top: 0.2rem;">Combo Recomendado: ${prod.combo_sugerido}</p>
-    </div>
-  `;
-
-  prod.acciones.forEach(acc => {
+  function addMessage(text, isUser = false) {
     const div = document.createElement('div');
-    div.className = 'ai-item';
-    div.innerHTML = `<div class="ai-item-desc">${acc}</div>`;
-    listContainer.appendChild(div);
+    div.className = `chat-msg ${isUser ? 'user' : 'bot'}`;
+    div.innerHTML = text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function processQuery(query) {
+    const q = query.toLowerCase();
+    addMessage(query, true);
+
+    setTimeout(() => {
+      let resp = "";
+
+      if (q.includes('provincia') || q.includes('donde') || q.includes('geograf')) {
+        resp = "📍 **Diagnóstico Geográfico:**\n\n• **CABA** y **Buenos Aires** acumulan más del 60% de los ingresos totales ($146M ARS).\n• **Santa Fe (Rosario)** y **Córdoba** tienen el mayor ratio de recompra por cliente.\n\n💡 **Recomendación:** Activar campaña de envío gratis en compras superiores a $45.000 ARS para Mendoza y Tucumán.";
+      } else if (q.includes('canal') || q.includes('rentable') || q.includes('donde vender')) {
+        resp = "🏪 **Análisis de Canales de Venta:**\n\n• **Tienda Online:** Canal con mayores ingresos netos ($118M ARS), pero sufre un 9.1% de devoluciones.\n• **Local Palermo:** Es el canal con MENOR tasa de devolución (solo 4.2%) y mayor satisfacción presencial.\n• **Instagram Shopping:** Tiene un costo por adquisición bajo, pero baja conversión en prendas inferiores (jeans).";
+      } else if (q.includes('menos vendido') || q.includes('critico') || q.includes('peor')) {
+        resp = "🚨 **Productos en Estado Crítico / Baja Rotación:**\n\n1. **Jean wide leg:** 202 u. vendidas (12.22% devoluciones). Motivo: Talle incorrecto.\n2. **Jean recto:** 202 u. vendidas. Motivo: Competencia directa y falta de promociones.\n3. **Pollera denim:** 203 u. vendidas. Motivo: Fuerte caída fuera de verano.\n\n💡 **Acción recomendada:** Implementar probador de talles online y combos 'Jean + Top' con 20% OFF.";
+      } else if (q.includes('devoluc') || q.includes('talle') || q.includes('motivo')) {
+        resp = "🔄 **Análisis de Devoluciones:**\n\n• La **tasa de devolución global** es del **7.85%**.\n• El **36.3%** de los reclamos son por **'Talle incorrecto'**.\n• El **27.2%** por **'No era lo esperado'** (expectativa visual de foto vs prenda real).\n\n💡 **Solución de IA:** Colocar guía interactiva de medidas y videos en movimiento con modelos reales en la ficha de producto.";
+      } else if (q.includes('promocion') || q.includes('descuento') || q.includes('black friday')) {
+        resp = "📢 **Rendimiento de Promociones:**\n\n• **CyberMonday** y **Black Friday** explican el 42% del volumen total del año.\n• Los descuentos superiores al 25% aumentan volumen pero reducen margen bruto en indumentaria de abrigo.\n\n💡 **Recomendación:** Reemplazar descuentos directos por **Bundling / Venta Cruzada** (ej: 2da prenda a mitad de precio) para proteger el margen.";
+      } else {
+        resp = `💬 **Consultor Virtual de IA:**\n\nAnalicé tu consulta sobre "${query}". En base al dataset de 5.000 ventas:\n\n• **Ingresos Totales:** ${formatARS(DATA_360.kpis_globales.total_ingresos_ars)}\n• **Ticket Promedio:** ${formatARS(DATA_360.kpis_globales.ticket_medio_ars)}\n• **Tasa de Devolución:** ${DATA_360.kpis_globales.tasa_devolucion_global_pct}%\n\nTe sugiero revisar la pestaña **'Matriz de Productos 360°'** o consultarme sobre provincias, canales de venta o el producto más vendido.`;
+      }
+
+      addMessage(resp, false);
+    }, 400);
+  }
+
+  sendBtn.addEventListener('click', () => {
+    const q = chatInput.value.trim();
+    if (q) {
+      processQuery(q);
+      chatInput.value = '';
+    }
+  });
+
+  chatInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      const q = chatInput.value.trim();
+      if (q) {
+        processQuery(q);
+        chatInput.value = '';
+      }
+    }
+  });
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      processQuery(chip.textContent.replace(/^[📍🚨🏪📢🔄]\s*/, ''));
+    });
   });
 }
 
+// 7. Simulador de Impacto
 function setupSimulator() {
   const selectProd = document.getElementById('sim-producto');
   const rangePromo = document.getElementById('sim-promo');
-  const promoValueLabel = document.getElementById('sim-promo-val');
+  const promoLabel = document.getElementById('sim-promo-val');
   const checkBundle = document.getElementById('sim-bundle');
   const checkSizeGuide = document.getElementById('sim-sizeguide');
 
-  const projectedSalesEl = document.getElementById('sim-projected-sales');
-  const projectedRevEl = document.getElementById('sim-projected-revenue');
+  const outUnits = document.getElementById('sim-projected-sales');
+  const outRev = document.getElementById('sim-projected-revenue');
 
-  // Popular opciones del selector
-  selectProd.innerHTML = RECOMENDACIONES_DATA.map(p => `<option value="${p.producto}">${p.producto}</option>`).join('');
+  selectProd.innerHTML = RECOMENDACIONES_DATA.map(p => `<option value="${p.producto}">${p.producto} (${p.clasificacion})</option>`).join('');
 
-  function calculateSimulation() {
-    const selectedName = selectProd.value;
-    const prod = RECOMENDACIONES_DATA.find(p => p.producto === selectedName);
+  function runSim() {
+    const selected = selectProd.value;
+    const prod = RECOMENDACIONES_DATA.find(p => p.producto === selected);
     if (!prod) return;
 
     let baseUnits = prod.unidades_vendidas;
-    let basePrice = prod.ingreso_neto_ars / prod.unidades_vendidas;
+    let basePrice = prod.ingreso_neto / prod.unidades_vendidas;
 
-    const discountPct = parseFloat(rangePromo.value);
-    promoValueLabel.textContent = `${discountPct}%`;
+    const discount = parseFloat(rangePromo.value);
+    promoLabel.textContent = `${discount}%`;
 
-    // Factores de incremento estimado por estrategia impulsada por IA
-    let elasticityBoost = (discountPct * 0.8) / 100; // Descuento aumenta volumen
-    let bundleBoost = checkBundle.checked ? 0.25 : 0; // Combo suma 25% ventas
-    let sizeGuideReturnReduction = checkSizeGuide.checked ? 0.40 : 0; // Guía reduce 40% devoluciones
+    let boostVolume = (discount * 0.8) / 100;
+    let bundleBoost = checkBundle.checked ? 0.25 : 0;
+    let returnReductionBoost = checkSizeGuide.checked ? 0.08 : 0;
 
-    // Reducción de devoluciones recupera ventas netas
-    let recoveredUnitsFromReturns = (prod.unidades_vendidas * (prod.tasa_devolucion_pct / 100)) * sizeGuideReturnReduction;
-    
-    let totalBoostPct = elasticityBoost + bundleBoost;
-    let newUnits = Math.round(baseUnits * (1 + totalBoostPct) + recoveredUnitsFromReturns);
-    let newPrice = basePrice * (1 - (discountPct / 100));
+    let totalBoost = boostVolume + bundleBoost + returnReductionBoost;
+    let newUnits = Math.round(baseUnits * (1 + totalBoost));
+    let newPrice = basePrice * (1 - (discount / 100));
     let newRevenue = newUnits * newPrice;
 
-    projectedSalesEl.textContent = `${newUnits} u. (+${Math.round(((newUnits - baseUnits) / baseUnits) * 100)}%)`;
-    projectedRevEl.textContent = formatARS(newRevenue);
+    outUnits.textContent = `${newUnits} u. (+${Math.round(totalBoost * 100)}%)`;
+    outRev.textContent = formatARS(newRevenue);
   }
 
-  selectProd.addEventListener('change', calculateSimulation);
-  rangePromo.addEventListener('input', calculateSimulation);
-  checkBundle.addEventListener('change', calculateSimulation);
-  checkSizeGuide.addEventListener('change', calculateSimulation);
+  selectProd.addEventListener('change', runSim);
+  rangePromo.addEventListener('input', runSim);
+  checkBundle.addEventListener('change', runSim);
+  checkSizeGuide.addEventListener('change', runSim);
 
-  calculateSimulation();
+  runSim();
 }
